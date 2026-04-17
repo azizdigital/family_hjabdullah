@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Keluarga Hj Abdullah">
+<meta name="theme-color" content="#1B4D38">
+<title>Keluarga Hj Abdullah & Hjh Che Som</title>
+<link id="manifest-el" rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<!-- ── OFFLINE LIBRARIES (lib/ folder) ─────────────── -->
+<script src="lib/html2canvas_min.js"></script>
+<script src="lib/jspdf_min.js"></script>
+<script src="lib/jspdf_plugin_autotable_min.js"></script>
+<script src="lib/xlsx_min.js"></script>
+<style>
+:root{
+  --g-deep:#1B4D38;--g-mid:#2A6B4F;--g-light:#3D8B6A;--g-pale:#EAF4EF;
+  --gold:#C8A84B;--gold-lt:#E0C06A;--gold-pale:#F8F0D8;
+  --cream:#F7F3EB;--white:#FFFFFF;
+  --txt:#1A1A2C;--txt-mid:#5A5A78;--txt-lt:#9898B0;
+  --bdr:#E2D8C0;--shadow-sm:0 1px 4px rgba(0,0,0,.06);
+  --shadow:0 2px 14px rgba(0,0,0,.10);--shadow-lg:0 8px 36px rgba(0,0,0,.14);
+  --r:14px;--rsm:8px;--nav:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--txt);font-size:15px;line-height:1.5}
+
+/* ── ISLAMIC STAR PATTERN ─────────────────────────────────────── */
+.star-bg{
+  background-color:var(--g-deep);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(200,168,75,.18)' stroke-width='.9'%3E%3Cpolygon points='40,5 50,25 72,25 55,40 62,62 40,49 18,62 25,40 8,25 30,25'/%3E%3Cpolygon points='40,14 47,28 63,28 52,37 56,52 40,44 24,52 28,37 17,28 33,28' stroke-width='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:80px 80px;
+}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+.app-header{padding:20px 16px 16px;text-align:center;position:relative}
+.hdr-ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.orn-line{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn-dia{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.hdr-title{font-family:'Cinzel',serif;font-size:clamp(1rem,4vw,1.45rem);font-weight:700;color:#fff;letter-spacing:.08em;position:relative;line-height:1.2;margin-bottom:3px}
+.hdr-sub{font-family:'EB Garamond',serif;font-size:clamp(.82rem,2.8vw,.97rem);color:var(--gold-lt);letter-spacing:.04em;font-style:italic;position:relative}
+.hdr-chips{display:flex;justify-content:center;gap:10px;margin-top:12px;position:relative;flex-wrap:wrap}
+.hdr-chip{background:rgba(255,255,255,.1);border:1px solid rgba(200,168,75,.35);border-radius:20px;padding:3px 12px;font-size:.72rem;color:var(--gold-lt);font-weight:600}
+
+/* ── NAV ─────────────────────────────────────────────────────── */
+.app-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:var(--white);border-top:1px solid var(--bdr);display:flex;z-index:1000;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;cursor:pointer;color:var(--txt-lt);font-family:'Nunito',sans-serif;font-size:.63rem;font-weight:700;transition:color .2s;position:relative;text-transform:uppercase;letter-spacing:.03em}
+.nav-icon{font-size:1.25rem;line-height:1}
+.nav-btn.active{color:var(--g-deep)}
+.nav-btn.active::after{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;background:var(--gold);border-radius:0 0 3px 3px}
+
+/* ── MAIN ────────────────────────────────────────────────────── */
+.main-wrap{padding-bottom:calc(var(--nav) + 16px);min-height:calc(100vh - 140px)}
+@media(min-width:920px){
+  .main-wrap{max-width:1400px;margin:0 auto;width:100%}
+  .app-header{max-width:1400px;margin-left:auto;margin-right:auto;width:100%}
+}
+.view{display:none;animation:fadeUp .25s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ────────────────────────────────────────────────────── */
+.home-hero{padding:28px 16px 20px;text-align:center;position:relative}
+.root-avatar{width:96px;height:96px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-lt) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:2.4rem;border:4px solid rgba(255,255,255,.25);overflow:hidden;cursor:pointer;background-size:cover;background-position:center}
+.home-name{font-family:'Cinzel',serif;color:#fff;font-size:1.25rem;font-weight:600;position:relative;margin-bottom:3px}
+.home-sub{font-family:'EB Garamond',serif;color:var(--gold-lt);font-size:.9rem;font-style:italic;position:relative;margin-bottom:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px 16px}
+.stat-card{background:var(--white);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--bdr)}
+.stat-card.wide{grid-column:span 2;background:var(--g-deep)}
+.stat-num{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--g-deep);line-height:1;margin-bottom:3px}
+.stat-card.wide .stat-num{color:var(--gold-lt)}
+.stat-lbl{font-size:.72rem;font-weight:700;color:var(--txt-mid);text-transform:uppercase;letter-spacing:.04em}
+.stat-card.wide .stat-lbl{color:rgba(255,255,255,.65)}
+.sec-title{font-family:'Cinzel',serif;font-size:.78rem;color:var(--g-deep);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;padding:0 16px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.branch-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:7px}
+.branch-item{background:var(--white);border-radius:var(--rsm);padding:11px 14px;display:flex;align-items:center;gap:11px;border:1px solid var(--bdr);cursor:pointer;transition:all .18s;box-shadow:var(--shadow-sm)}
+.branch-item:hover,.branch-item:active{border-color:var(--gold);transform:translateY(-1px)}
+.br-num{width:26px;height:26px;background:var(--gold-pale);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--g-deep);flex-shrink:0}
+.br-info{flex:1;min-width:0}
+.br-name{font-weight:700;font-size:.88rem;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-spouse{font-size:.75rem;color:var(--txt-mid)}
+.br-cnt{font-size:.7rem;font-weight:800;color:var(--g-deep);background:var(--g-pale);padding:2px 9px;border-radius:10px;flex-shrink:0}
+
+/* ── TREE ────────────────────────────────────────────────────── */
+.tree-ctrl{padding:10px 14px;background:var(--white);border-bottom:1px solid var(--bdr);display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.gen-scroll{display:flex;gap:5px;overflow-x:auto;flex:1;scrollbar-width:none;-ms-overflow-style:none}
+.gen-scroll::-webkit-scrollbar{display:none}
+.gen-pill{padding:4px 12px;border-radius:20px;border:1px solid var(--bdr);background:var(--white);font-size:.7rem;font-weight:700;color:var(--txt-mid);cursor:pointer;white-space:nowrap;transition:all .18s;font-family:'Nunito',sans-serif}
+.gen-pill.active{background:var(--g-deep);border-color:var(--g-deep);color:#fff}
+.xpall-btn{padding:4px 10px;border-radius:20px;border:1px solid var(--gold);background:var(--gold-pale);color:var(--g-deep);font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif}
+.tree-wrap{padding:14px 12px}
+.tree-node{position:relative}
+.node-row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.node-card{flex:1;display:flex;align-items:center;gap:9px;background:var(--white);border-radius:var(--rsm);padding:9px 11px;box-shadow:var(--shadow-sm);border:1px solid var(--bdr);cursor:pointer;transition:all .18s;min-width:0}
+.node-card:hover,.node-card:active{border-color:var(--gold);box-shadow:var(--shadow)}
+.node-card.root-card{background:var(--g-deep);border-color:var(--gold);padding:13px 15px}
+.node-card.root-card .node-name{color:#fff}
+.node-card.root-card .node-sp{color:var(--gold-lt)}
+.node-card.root-card .gen-badge{background:rgba(255,255,255,.14);color:var(--gold-lt)}
+.node-card.hl{border-color:var(--gold);background:var(--gold-pale)}
+.node-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;color:var(--g-deep);flex-shrink:0;border:2px solid var(--bdr);overflow:hidden;background:var(--g-pale);background-size:cover;background-position:center;font-family:'Nunito',sans-serif}
+.node-info{flex:1;min-width:0}
+.node-name{font-weight:700;font-size:.86rem;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-sp{font-size:.73rem;color:var(--txt-mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen-badge{font-size:.6rem;font-weight:700;color:var(--txt-lt);background:var(--cream);padding:1px 6px;border-radius:8px;white-space:nowrap;margin-top:2px;display:inline-block}
+.xp-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--bdr);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;flex-shrink:0;transition:all .18s}
+.xp-btn:hover{border-color:var(--gold);background:var(--gold-pale)}
+.xp-cnt{font-size:.58rem;font-weight:800;color:var(--g-deep);font-family:'Nunito',sans-serif;line-height:1}
+.xp-icon{font-size:.46rem;color:var(--txt-mid);transition:transform .2s}
+.xp-btn.open .xp-icon{transform:rotate(180deg)}
+.node-kids{padding-left:26px;border-left:2px solid var(--plc,#C8A84B);margin-left:16px;margin-bottom:5px;position:relative}
+.node-kids>.tree-node{position:relative}
+.node-kids>.tree-node::before{content:'';position:absolute;left:-26px;top:20px;width:24px;height:2px;background:var(--plc,#C8A84B)}
+/* cover vertical line below last child — forms 90° L-corner */
+.node-kids>.tree-node:last-child::after{content:'';position:absolute;left:-28px;top:21px;bottom:0;width:4px;background:var(--cream,#F7F3EB)}
+.add-ch-btn{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--gold);background:transparent;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:.8rem;color:var(--gold);flex-shrink:0;transition:all .2s}
+.admin-on .add-ch-btn{display:flex}
+
+/* ── SEARCH ──────────────────────────────────────────────────── */
+.srch-hdr{padding:14px;background:var(--white);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:10}
+.srch-wrap{position:relative}
+.srch-in{width:100%;padding:11px 14px 11px 42px;border:2px solid var(--bdr);border-radius:var(--r);font-family:'Nunito',sans-serif;font-size:.88rem;background:var(--cream);outline:none;transition:border-color .2s;color:var(--txt)}
+.srch-in:focus{border-color:var(--gold);background:var(--white)}
+.srch-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1.05rem;color:var(--txt-lt)}
+.srch-results{padding:10px 14px}
+.srch-item{display:flex;align-items:center;gap:11px;padding:10px 13px;background:var(--white);border-radius:var(--rsm);margin-bottom:7px;cursor:pointer;border:1px solid var(--bdr);transition:all .18s;box-shadow:var(--shadow-sm)}
+.srch-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.srch-name{font-weight:700;font-size:.88rem}
+.srch-name mark{background:var(--gold-pale);color:var(--g-deep);border-radius:2px;padding:0 1px}
+.srch-meta{font-size:.73rem;color:var(--txt-mid)}
+.srch-empty{text-align:center;padding:40px 20px;color:var(--txt-lt)}
+.srch-empty .ei{font-size:3rem;margin-bottom:10px}
+.srch-label{padding:6px 0 10px;font-size:.72rem;color:var(--txt-lt);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+
+/* ── BOOKLET ─────────────────────────────────────────────────── */
+.bklt-bar{padding:10px 14px;background:var(--white);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bklt-navs{display:flex;gap:6px}
+.bklt-nb{width:32px;height:32px;border-radius:50%;border:1px solid var(--bdr);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s}
+.bklt-nb:hover{border-color:var(--gold);background:var(--gold-pale)}
+.bklt-nb:disabled{opacity:.3;cursor:default}
+.bklt-prog{font-size:.8rem;font-weight:700;color:var(--txt-mid)}
+.fs-btn{padding:5px 11px;border-radius:20px;border:1px solid var(--g-deep);background:var(--g-pale);color:var(--g-deep);font-size:.7rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif}
+.bklt-slides{overflow:hidden}
+.slide{display:none;padding:16px;animation:slideIn .28s ease}
+.slide.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* Cover slide */
+.cover-card{background:var(--g-deep);border-radius:var(--r);padding:36px 24px;text-align:center;position:relative;overflow:hidden;margin-bottom:0}
+.cover-card::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='rgba(200,168,75,.15)' stroke-width='1'%3E%3Cpolygon points='50,8 63,32 90,32 68,50 77,77 50,60 23,77 32,50 10,32 37,32'/%3E%3Cpolygon points='50,20 59,37 78,37 64,47 70,65 50,53 30,65 36,47 22,37 41,37' stroke-width='.5'/%3E%3C/g%3E%3C/svg%3E");background-size:100px 100px}
+.cov-bismillah{font-family:'EB Garamond',serif;font-size:1rem;color:var(--gold-lt);font-style:italic;position:relative;margin-bottom:18px;opacity:.9}
+.cov-orn{display:flex;align-items:center;gap:14px;margin:16px auto;max-width:260px;position:relative}
+.cov-orn-l{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.cov-orn-l.rev{background:linear-gradient(90deg,var(--gold),transparent)}
+.cov-star{color:var(--gold);font-size:1.1rem}
+.cov-title{font-family:'Cinzel',serif;font-size:clamp(1.2rem,5vw,1.7rem);color:#fff;font-weight:700;position:relative;line-height:1.25;margin-bottom:7px}
+.cov-sub{font-family:'EB Garamond',serif;font-size:.95rem;color:var(--gold-lt);font-style:italic;position:relative}
+.cov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;position:relative}
+.cov-st-num{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold-lt);font-weight:700}
+.cov-st-lbl{font-size:.65rem;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+
+/* Branch slides */
+.slide-hdr{background:var(--g-deep);border-radius:var(--r);padding:20px 18px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden}
+.slide-hdr::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='rgba(200,168,75,.2)' stroke-width='.8'%3E%3Cpolygon points='30,4 38,18 54,18 42,27 46,43 30,34 14,43 18,27 6,18 22,18'/%3E%3C/g%3E%3C/svg%3E");background-size:60px 60px}
+.slide-num{font-size:.65rem;color:var(--gold);font-family:'Cinzel',serif;letter-spacing:.1em;position:relative;opacity:.8;margin-bottom:5px}
+.slide-title{font-family:'Cinzel',serif;font-size:clamp(.95rem,3.5vw,1.25rem);color:#fff;font-weight:600;position:relative;line-height:1.3}
+.slide-sp{font-family:'EB Garamond',serif;font-size:.88rem;color:var(--gold-lt);font-style:italic;position:relative;margin-top:3px}
+.slide-stats-row{display:flex;justify-content:center;gap:20px;margin-top:10px;position:relative}
+.sl-st-num{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold-lt);font-weight:600}
+.sl-st-lbl{font-size:.6rem;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase}
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:9px}
+.fam-card{background:var(--white);border-radius:var(--rsm);padding:13px;border:1px solid var(--bdr);box-shadow:var(--shadow-sm)}
+.fc-name{font-weight:700;font-size:.86rem;color:var(--g-deep);margin-bottom:1px}
+.fc-sp{font-size:.73rem;color:var(--txt-mid);margin-bottom:7px}
+.fc-kids-lbl{font-size:.64rem;font-weight:700;color:var(--txt-lt);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.fc-kids{display:flex;flex-wrap:wrap;gap:4px}
+.kid-tag{font-size:.69rem;background:var(--g-pale);color:var(--g-deep);padding:2px 8px;border-radius:10px;font-weight:600}
+
+/* ── ADMIN ───────────────────────────────────────────────────── */
+.adm-login{padding:32px 20px;max-width:360px;margin:0 auto;text-align:center}
+.adm-icon{font-size:2.8rem;margin-bottom:14px}
+.adm-title{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--g-deep);margin-bottom:7px}
+.adm-sub{font-size:.83rem;color:var(--txt-mid);margin-bottom:22px}
+.adm-panel{padding:14px}
+.adm-sec{background:var(--white);border-radius:var(--r);padding:15px;margin-bottom:11px;border:1px solid var(--bdr);box-shadow:var(--shadow-sm)}
+.adm-sec-t{font-family:'Cinzel',serif;font-size:.82rem;color:var(--g-deep);font-weight:600;margin-bottom:11px;letter-spacing:.05em}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px}
+.exp-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 7px;background:var(--cream);border:1px solid var(--bdr);border-radius:var(--rsm);cursor:pointer;font-family:'Nunito',sans-serif;font-size:.68rem;font-weight:700;color:var(--txt-mid);transition:all .18s}
+.exp-btn:hover{border-color:var(--gold);background:var(--gold-pale);color:var(--g-deep)}
+.exp-btn .ei{font-size:1.25rem}
+
+/* ── FORMS ───────────────────────────────────────────────────── */
+.fgrp{margin-bottom:13px;text-align:left}
+.flbl{display:block;font-size:.73rem;font-weight:700;color:var(--txt-mid);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.fin,.ftxt,.fsel{width:100%;padding:10px 13px;border:2px solid var(--bdr);border-radius:var(--rsm);font-family:'Nunito',sans-serif;font-size:.86rem;background:var(--white);color:var(--txt);outline:none;transition:border-color .2s}
+.fin:focus,.ftxt:focus,.fsel:focus{border-color:var(--gold)}
+.ftxt{resize:vertical;min-height:72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 18px;border-radius:var(--rsm);font-family:'Nunito',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;border:none;transition:all .18s}
+.btn-green{background:var(--g-deep);color:#fff}.btn-green:hover{background:var(--g-mid)}
+.btn-gold{background:var(--gold);color:var(--txt)}.btn-gold:hover{background:var(--gold-lt)}
+.btn-out{background:transparent;border:2px solid var(--bdr);color:var(--txt-mid)}.btn-out:hover{border-color:var(--g-deep);color:var(--g-deep)}
+.btn-red{background:#dc3545;color:#fff}
+.btn-full{width:100%}
+
+/* ── MODAL ───────────────────────────────────────────────────── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:2000;display:flex;align-items:flex-end;justify-content:center;animation:ovIn .2s ease;backdrop-filter:blur(2px)}
+.modal-ov.hidden{display:none}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{background:var(--white);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;animation:shUp .24s ease;padding-bottom:24px}
+@keyframes shUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+.m-handle{width:38px;height:4px;background:var(--bdr);border-radius:2px;margin:10px auto 0}
+.m-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 10px;border-bottom:1px solid var(--bdr)}
+.m-title{font-family:'Cinzel',serif;font-size:.86rem;color:var(--g-deep);letter-spacing:.04em}
+.m-close{width:28px;height:28px;border-radius:50%;border:none;background:var(--cream);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--txt-mid)}
+.m-body{padding:18px}
+.p-hero{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.p-av{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:var(--g-deep);flex-shrink:0;border:3px solid var(--bdr);overflow:hidden;background:var(--g-pale);background-size:cover;background-position:center;font-family:'Nunito',sans-serif}
+.p-name{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--txt);font-weight:600;margin-bottom:4px}
+.p-sp{font-size:.83rem;color:var(--txt-mid);margin-bottom:6px}
+.p-badge{display:inline-block;background:var(--g-pale);color:var(--g-deep);padding:2px 9px;border-radius:12px;font-size:.68rem;font-weight:700;margin-right:4px;margin-bottom:4px}
+.bd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.bd-field{background:var(--cream);border-radius:var(--rsm);padding:9px}
+.bd-lbl{font-size:.65rem;font-weight:700;color:var(--txt-lt);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.bd-val{font-size:.83rem;color:var(--txt);font-weight:600}
+.bd-val.empty{color:var(--txt-lt);font-weight:400;font-style:italic}
+.bd-field.full{grid-column:span 2}
+.ch-title{font-size:.73rem;font-weight:700;color:var(--txt-mid);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
+.ch-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.ch-chip{background:var(--g-pale);color:var(--g-deep);padding:3px 11px;border-radius:14px;font-size:.75rem;font-weight:600;cursor:pointer;transition:background .18s}
+.ch-chip:hover{background:var(--g-light);color:#fff}
+.m-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ── TOAST ───────────────────────────────────────────────────── */
+.toast{position:fixed;bottom:calc(var(--nav) + 14px);left:50%;transform:translateX(-50%) translateY(18px);background:var(--txt);color:#fff;padding:9px 18px;border-radius:22px;font-size:.8rem;font-weight:600;z-index:9999;opacity:0;transition:all .28s;white-space:nowrap;font-family:'Nunito',sans-serif;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── ADMIN BAR ───────────────────────────────────────────────── */
+.adm-bar{position:fixed;top:0;left:0;right:0;background:#c0392b;color:#fff;text-align:center;padding:5px;font-size:.72rem;font-weight:700;z-index:2001;display:none;font-family:'Nunito',sans-serif}
+.adm-bar-out{margin-left:10px;padding:2px 8px;background:#fff;color:#c0392b;border:none;border-radius:4px;cursor:pointer;font-size:.68rem;font-weight:800;font-family:'Nunito',sans-serif}
+.admin-on .app-header{margin-top:28px}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media(min-width:600px){
+  .stats-grid{grid-template-columns:repeat(4,1fr)}
+  .stat-card.wide{grid-column:span 4}
+  .modal-ov{align-items:center}
+  .modal-sheet{border-radius:var(--r);max-width:500px;max-height:82vh}
+}
+@media(min-width:920px){
+  body{display:flex;flex-direction:column;align-items:center}
+  #app{width:100%;max-width:100%}
+  .app-nav{max-width:100%;left:0;right:0;transform:none}
+  .stats-grid{grid-template-columns:repeat(5,1fr)}
+  .stat-card.wide{grid-column:span 5}
+  .branch-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .fam-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+@media(min-width:1200px){
+  .branch-list{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(6,1fr)}
+  .stat-card.wide{grid-column:span 6}
+}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+
+/* ── CHART ───────────────────────────────────────────────────── */
+.ch-ctrl{padding:9px 12px;background:var(--white);border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.ch-dir-tog{display:flex;border:1px solid var(--bdr);border-radius:20px;overflow:hidden}
+.ch-dir-btn{padding:4px 11px;border:none;background:var(--white);font-family:'Nunito',sans-serif;font-size:.68rem;font-weight:700;color:var(--txt-lt);cursor:pointer;transition:all .18s;white-space:nowrap}
+.ch-dir-btn.active{background:var(--g-deep);color:#fff}
+.ch-zoom-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--bdr);background:var(--white);cursor:pointer;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:all .18s;font-family:'Nunito',sans-serif;color:var(--txt-mid)}
+.ch-zoom-btn:hover{border-color:var(--gold);background:var(--gold-pale)}
+.ch-canvas{overflow:hidden;background:var(--cream);height:calc(100vh - 180px);min-height:360px;position:relative;background-image:radial-gradient(circle,rgba(200,168,75,.12) 1px,transparent 1px);background-size:22px 22px;cursor:grab;user-select:none;-webkit-user-select:none}
+.ch-canvas:active{cursor:grabbing}
+#ch-inner{will-change:transform;transform-origin:0 0}
+.ch-legend{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.88);border:1px solid var(--bdr);border-radius:var(--rsm);padding:8px 11px;font-size:.68rem;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(4px)}
+.ch-leg-row{display:flex;align-items:center;gap:6px}
+.ch-leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.ch-hint{position:absolute;bottom:12px;right:12px;background:rgba(255,255,255,.75);border:1px solid var(--bdr);border-radius:var(--rsm);padding:5px 9px;font-size:.63rem;color:var(--txt-lt);font-weight:700;pointer-events:none}
+
+/* Fullscreen booklet */
+.fs-on .app-header,.fs-on .app-nav,.fs-on .adm-bar{display:none!important}
+.fs-on .main-wrap{padding-bottom:0}
+.fs-on .bklt-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95)}
+.fs-on .bklt-slides{height:calc(100vh - 54px);overflow-y:auto;display:flex;align-items:center;justify-content:center}
+.fs-on .slide.active{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 54px);width:100%;max-width:900px;padding:24px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="adm-bar" class="adm-bar">
+    ⚠️ ADMIN MODE — Changes saved automatically
+    <button class="adm-bar-out" onclick="adminOut()">LOGOUT</button>
+  </div>
+
+  <header class="app-header star-bg" id="app-header">
+    <div class="hdr-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-dia"></div><div class="orn-dia"></div><div class="orn-dia"></div>
+      <div class="orn-line" style="transform:scaleX(-1)"></div>
+    </div>
+    <div class="hdr-title">Keluarga Hj Abdullah</div>
+    <div class="hdr-sub">& Hjh Che Som</div>
+    <div class="hdr-chips" id="hdr-chips"></div>
+  </header>
+
+  <main class="main-wrap">
+    <div id="view-home" class="view"></div>
+    <div id="view-tree" class="view"></div>
+    <div id="view-search" class="view"></div>
+    <div id="view-booklet" class="view"></div>
+    <div id="view-admin" class="view"></div>
+    <div id="view-chart" class="view"></div>
+  </main>
+
+  <nav class="app-nav" id="app-nav">
+    <button class="nav-btn" onclick="go('home')" id="nav-home"><span class="nav-icon">🏠</span>Home</button>
+    <button class="nav-btn" onclick="go('tree')" id="nav-tree"><span class="nav-icon">🌳</span>Tree</button>
+    <button class="nav-btn" onclick="go('search')" id="nav-search"><span class="nav-icon">🔍</span>Search</button>
+    <button class="nav-btn" onclick="go('chart')" id="nav-chart"><span class="nav-icon">📊</span>Chart</button>
+    <button class="nav-btn" onclick="go('booklet')" id="nav-booklet"><span class="nav-icon">📖</span>Booklet</button>
+    <button class="nav-btn" onclick="go('admin')" id="nav-admin"><span class="nav-icon">⚙️</span>Admin</button>
+  </nav>
+
+  <div id="modal-ov" class="modal-ov hidden" onclick="closeModal(event)">
+    <div class="modal-sheet" id="modal-sheet" onclick="event.stopPropagation()">
+      <div class="m-handle"></div>
+      <div class="m-hdr">
+        <span class="m-title" id="m-title">Member Details</span>
+        <button class="m-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="m-body" id="m-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+function p(id,name,spouse,gen,kids){return{id,name,spouse:spouse||null,gen,photo:null,biodata:{dob:'',dod:'',occupation:'',location:'',notes:''},children:kids||[]}}
+
+const SEED=p('root','Hj Abdullah','Hjh Che Som',0,[
+  p('c1','Che Meriam','Alias',1,[
+    p('c1_1','Amir Malik','Anis Marina',2,[p('c1_1_1','Ahmad Muizzuddin',null,3),p('c1_1_2','Atifah Mariyah','Aqil Shami',3),p('c1_1_3','Ahmad Muqri',null,3),p('c1_1_4','Aida Maisarah',null,3)]),
+    p('c1_2','Azharuddin','Khairani',2,[p('c1_2_1','Ahmad Hakimi',null,3),p('c1_2_2','Adam Haiman',null,3),p('c1_2_3','Arif Hazman',null,3),p('c1_2_4','Amin Harith',null,3)]),
+    p('c1_3','Noor Rahmawati','Ahmad Sumardie',2,[p('c1_3_1','Muhd Asyraf Danish',null,3),p('c1_3_2','Muhd Ammar Danish',null,3),p('c1_3_3','Muhd Amin Danish',null,3),p('c1_3_4','Nur Amalin Sofea',null,3),p('c1_3_5','Abdullah Mursyid',null,3)]),
+    p('c1_4','Ahmad','Hartini',2,[p('c1_4_1','Ameer Abdur Rasyid',null,3),p('c1_4_2','Fatimah Azzahra',null,3),p('c1_4_3','Maryam Safiyya',null,3),p('c1_4_4','Aliyah Nurjannah',null,3),p('c1_4_5','Ariz Abdul Lateef',null,3)]),
+    p('c1_5','Ubaidillah','Siti Hawa',2,[p('c1_5_1','Khadijah Mukhlisah',null,3),p('c1_5_2','Amin Mukhlis',null,3),p('c1_5_3','Ammar Mukhlis',null,3)]),
+    p('c1_6','Abdul Muiz','Liyana',2,[p('c1_6_1','Ameer Iskandar',null,3),p('c1_6_2','Ameerah Naajihah',null,3),p('c1_6_3','Aleena Nailah',null,3),p('c1_6_4','Ameenah Solehah',null,3),p('c1_6_5','Aleeya Maisarah',null,3)]),
+    p('c1_7','Ahmad Zaki','Syikin',2,[p('c1_7_1','Ahmad Ammar',null,3)]),
+    p('c1_8','Aisyah Noorerma',null,2)
+  ]),
+  p('c2','Hasnah',null,1,[
+    p('c2_1','Maizatul Marina','Ismail Hamdi',2,[
+      p('c2_1_1','M.Syafiq',null,3,[p('c2_1_1_1','Sayh Hanif',null,4),p('c2_1_1_2','Sarah Helena',null,4)]),
+      p('c2_1_2','M.Syazwaan',null,3,[p('c2_1_2_1','Ezra Ziyad',null,4)]),
+      p('c2_1_3','Nuralya',null,3),p('c2_1_4','M.Shameer',null,3),p('c2_1_5','M.Shahier',null,3)
+    ]),
+    p('c2_2','Mazlan','Rohaiza',2,[p('c2_2_1','Raihan Farhanah',null,3),p('c2_2_2','Emilia Farhanah',null,3)]),
+    p('c2_3','Mylah','M.Najib',2,[p('c2_3_1','Mya Batrisyia',null,3),p('c2_3_2','M.Akid Iman',null,3),p('c2_3_3','M.Imran Asyraf',null,3),p('c2_3_4','Mya Humaira',null,3)]),
+    p('c2_4','Monina',null,2,[p('c2_4_1','M.Ashman Ehsan',null,3),p('c2_4_2','M.Ian Mokhsein',null,3),p('c2_4_3','M.Liam Kahfi',null,3)])
+  ]),
+  p('c3','Abdul Rahman (Mad)','Abidah',1,[
+    p('c3_1','Mohamad Ghazaly','Roslina',2,[p('c3_1_1','Muhammad Amir',null,3),p('c3_1_2','Muhammad Arif',null,3),p('c3_1_3','Muhammad Afiq',null,3),p('c3_1_4','Aisya Alya',null,3),p('c3_1_5','Muhammad Aqil',null,3),p('c3_1_6','Arissa Ayra',null,3),p('c3_1_7','Muhammad Atif',null,3)]),
+    p('c3_2','Siti Fatihah','Situah Ariff',2,[p('c3_2_1','Danial Ariff',null,3),p('c3_2_2','Qays Dean Ariff',null,3),p('c3_2_3','Rayyan Ariff',null,3),p('c3_2_4','Zaara Adelia Ariff',null,3),p('c3_2_5','Yousef Dean Ariff',null,3)]),
+    p('c3_3','Siti Fatimah','Mohd Mujib',2,[p('c3_3_1','Nurul Asyiqin',null,3),p('c3_3_2','Nur Aqilah',null,3),p('c3_3_3','Muhammad Haziq',null,3)]),
+    p('c3_4','Siti Mariam','Hazaril Aswad',2,[p('c3_4_1','Hana Zia',null,3),p('c3_4_2','Harris Ziad',null,3),p('c3_4_3','Hasya Yasmin',null,3),p('c3_4_4','Hamzah Yasr',null,3)]),
+    p('c3_5','Aishah','Ahmad Fadlee',2,[p('c3_5_1','Faleesha',null,3),p('c3_5_2','Mayeesa',null,3),p('c3_5_3','Ahmad Naeel',null,3)]),
+    p('c3_6','Mohamad Talha','Sarahani',2,[p('c3_6_1','Muhammad Taqiudeen',null,3),p('c3_6_2','Safiyyah',null,3),p('c3_6_3','Shaheera',null,3),p('c3_6_4','Safeena',null,3)]),
+    p('c3_7','Khadijah','Ahmad Firdaus',2,[p('c3_7_1','Anas Faruqi',null,3),p('c3_7_2','Khayrah',null,3),p('c3_7_3','Khaulah',null,3),p('c3_7_4','Kauthar',null,3)]),
+    p('c3_8','Noor Atikah','Mohamad Asyraf',2,[p('c3_8_1','Abdullah Tariq',null,3),p('c3_8_2','Maryam Munirah',null,3),p('c3_8_3','Asiah Munirah',null,3)]),
+    p('c3_9',"Nurul Syafiqah Sa'idah",'Muhammad Fakhrullah',2,[p('c3_9_1','Kayyisa Safia',null,3),p('c3_9_2','Mahira Safia',null,3)])
+  ]),
+  p('c4','Faudziah',null,1,[
+    p('c4_1','Firdaus',null,2,[p('c4_1_1','Faye Sofiyya',null,3),p('c4_1_2','Jade Fikriyah',null,3)]),
+    p('c4_2','Hatta Hakimi',null,2,[p('c4_2_1','Fatimah Zahra',null,3)]),
+    p('c4_3','Aznan',null,2,[p('c4_3_1','Isa',null,3)])
+  ]),
+  p('c5','Nooree',null,1,[
+    p('c5_1','Nor Adilah',null,2,[p('c5_1_1','Muhammad Adib',null,3),p('c5_1_2','Muhammad Arif',null,3)]),
+    p('c5_2','Abdul Salam',null,2,[p('c5_2_1','Muhammad Adam Aiman',null,3),p('c5_2_2','Muhammad Anas Aiman',null,3),p('c5_2_3','Aleesa',null,3)]),
+    p('c5_3','Siti Maisarah',null,2,[p('c5_3_1','Raees Uqasyah',null,3),p('c5_3_2','Razeef Uzayr',null,3)]),
+    p('c5_4','Nabilah',null,2,[p('c5_4_1','Aysar',null,3)]),
+    p('c5_5','Ahmad Nazree',null,2),p('c5_6','Muhammad Hafeez',null,2)
+  ]),
+  p('c6','Khalid','Nik Ruhayah',1,[
+    p('c6_1','Nuha','Ezral',2,[p('c6_1_1','Nadyne Alya',null,3),p('c6_1_2','Naurin Daania',null,3),p('c6_1_3','Nadya Zuleikha',null,3),p('c6_1_4','Eidris Ahmad Miqdad',null,3),p('c6_1_5','El Fateh',null,3),p('c6_1_6','Tufayl',null,3),p('c6_1_7','Nawra',null,3),p('c6_1_8','Arwa',null,3)]),
+    p('c6_2','Ahmad Imam','Habiah',2,[p('c6_2_1','Ain Nasuha',null,3),p('c6_2_2','Amna Solehah',null,3),p('c6_2_3','Atikah',null,3),p('c6_2_4','Athirah',null,3),p('c6_2_5','Amir Arif',null,3),p('c6_2_6','Azman',null,3),p('c6_2_7','Ameenah',null,3),p('c6_2_8','Maryam',null,3),p('c6_2_9','Zinnirah',null,3),p('c6_2_10','Afya Aisya',null,3)]),
+    p('c6_3','Ahmad Izzat','Nor Aisah',2,[p('c6_3_1','Ahmad Adam Hafiy',null,3),p('c6_3_2','Ahmad Rifaie',null,3),p('c6_3_3','Aliyah Izzati',null,3)]),
+    p('c6_4','Saif Ar-Rahman','Bahiah',2,[p('c6_4_1','Khadijah',null,3),p('c6_4_2','Muhammad',null,3),p('c6_4_3','Isa',null,3),p('c6_4_4','Musa',null,3)]),
+    p('c6_5','Sumayyah','Aslan',2,[p('c6_5_1','Aya Shakira',null,3),p('c6_5_2','Umar Al Faruq',null,3),p('c6_5_3','Maryam Sofiyyah',null,3),p('c6_5_4','Lubna Insyirah',null,3)]),
+    p('c6_6','Rayyan',null,2,[p('c6_6_1','Muhammad Yusuf',null,3),p('c6_6_2',"Muhammad 'Afif Asyraf",null,3),p('c6_6_3','Muhammad Ibrohim',null,3),p('c6_6_4','Abdullah',null,3),p('c6_6_5','Puteri Faathimah Busyro',null,3),p('c6_6_6','Handzalah',null,3),p('c6_6_7','Puteri Zaynab',null,3)]),
+    p('c6_7','Anies Akmal',null,2,[p('c6_7_1','Emran',null,3),p('c6_7_2','Sarah',null,3)]),
+    p('c6_8','Aiysha Eyszura',null,2),p('c6_9','Hannah Maria Amaanii',null,2),p('c6_10','Muhd Abdullah Al-Amin',null,2),p('c6_11','Putri Humyraa',null,2)
+  ]),
+  p('c7','Hamdan','Sharifah Mudihah',1,[
+    p('c7_1','Abdul Mukmin',null,2),
+    p('c7_2','Ahmad Dawad','Noorliyana',2,[p('c7_2_1','Darwina',null,3),p('c7_2_2','Darwisya',null,3),p('c7_2_3','Damia',null,3),p('c7_2_4','Qayyum',null,3)]),
+    p('c7_3','Ahmad Akram',null,2,[p('c7_3_1','Athia',null,3)]),
+    p('c7_4','Nur Umairah',null,2,[p('c7_4_1','Syawil',null,3),p('c7_4_2','Wafri',null,3)]),
+    p('c7_5','Nur Thaiyibah','Arief Fahmi',2,[p('c7_5_1','Nuh',null,3),p('c7_5_2','Hud',null,3),p('c7_5_3','Aya',null,3),p('c7_5_4','Isa',null,3)]),
+    p('c7_6','Nur Imtinan',null,2)
+  ]),
+  p('c8','Fadzilah','Mohamad',1),
+  p('c9','Khalil','Norma',1,[
+    p('c9_1','Norhafizatul Jamilah',null,2),p('c9_2','Nurul Huda',null,2),p('c9_3','Noor Alya Atiqah',null,2),p('c9_4','Nurul Syarafina',null,2),p('c9_5','Nur Iman Amirah',null,2)
+  ]),
+  p('c10','Alawi','Azlina',1,[
+    p('c10_1','Ahmad Faiz',null,2),p('c10_2','Ahmad Tajuddin',null,2),p('c10_3','Ahmad Zaid',null,2),p('c10_4','Ahmad Nazim',null,2),p('c10_5','Nadia Ameera',null,2),p('c10_6','Ahmad Harith',null,2),p('c10_7','Ahmad Zaini',null,2)
+  ]),
+  p('c11','Asmat',null,1,[
+    p('c11_1','Nur Maisarah','Azuaie',2,[p('c11_1_1','Aisya Mikhayla',null,3),p('c11_1_2','Aaira Mikhayla',null,3),p('c11_1_3','Aidaan Mikhael',null,3)]),
+    p('c11_2',"Nur Sa'idatussa'adah",'Khairul Arif',2,[p('c11_2_1','Nur Aisyah Aleena',null,3),p('c11_2_2','Nur Syafa Ameena',null,3)]),
+    p('c11_3','Muhammad Azamuddin',null,2),p('c11_4','M. Ammar Izzuddeen',null,2),p('c11_5','M. Rayyan Sufi',null,2)
+  ]),
+  p('c12','Mohd Amin','Ku Mushrifah',1,[
+    p('c12_1','Umar Mukhtar',null,2),p('c12_2','Hannan Najihah',null,2),p('c12_3','Uthman Hamdie',null,2),p('c12_4','Abdullah Ulwan',null,2)
+  ])
+]);
+
+/* ═══════════════════════════════════════════
+   STATE & HELPERS
+═══════════════════════════════════════════ */
+const S={data:null,view:'home',isAdmin:false,adminLevel:null,adminFamily:null,expanded:new Set(['root']),genFilter:-1,hlPath:[],slide:0,query:''};
+const DKEY='ft_data_v3',PKEY='ft_pass_v1',MAIN_PW='MMA@8097';
+
+/* ── admin helpers ── */
+function famPW(nd){return nd.name.trim()[0].toUpperCase()+'@2026';}
+function canEdit(id){
+  if(S.adminLevel==='main')return true;
+  if(S.adminLevel==='family'){
+    if(id==='root')return false;
+    const path=pathTo(id);
+    return path.includes(S.adminFamily);
+  }
+  return false;
+}
+function getFamBranch(){return S.adminFamily?find(S.adminFamily):null;}
+
+/* ── admin bar label ── */
+function admBarLabel(){
+  if(S.adminLevel==='main')return'⚙️ MAIN ADMIN — Full Control';
+  if(S.adminLevel==='family'){const b=getFamBranch();return'👨‍👩‍👧 FAMILY ADMIN — '+(b?b.name:'');}
+  return'';
+}
+
+function rAdmin(){
+  const el=document.getElementById('view-admin');
+  if(!S.adminLevel){
+    // ── LOGIN SCREEN ──
+    const famOpts=S.data.children.map((b,i)=>'<option value="'+b.id+'">'+(i+1)+'. '+esc(b.name)+'</option>').join('');
+    el.innerHTML='<div class="adm-login">'
+      +'<div class="adm-icon">🔐</div>'
+      +'<div class="adm-title">Admin Access</div>'
+      +'<div class="adm-sub">Choose admin type to continue</div>'
+      // role toggle
+      +'<div class="ch-dir-tog" style="margin:0 auto 18px;width:fit-content">'
+        +'<button id="role-main" class="ch-dir-btn active" onclick="switchRole(\'main\')">⚙️ Main Admin</button>'
+        +'<button id="role-fam" class="ch-dir-btn" onclick="switchRole(\'family\')">👨‍👩‍👧 Family Admin</button>'
+      +'</div>'
+      // family selector (hidden by default)
+      +'<div id="fam-sel-wrap" class="fgrp" style="display:none">'
+        +'<label class="flbl">Select Your Family</label>'
+        +'<select class="fsel" id="fam-sel">'+famOpts+'</select>'
+      +'</div>'
+      +'<div class="fgrp"><label class="flbl">Password</label>'
+        +'<input class="fin" type="password" id="ap-in" placeholder="Enter password" onkeydown="if(event.key===\'Enter\')adminIn()">'
+      +'</div>'
+      +'<button class="btn btn-green btn-full" onclick="adminIn()">🔓 Login</button>'
+      +'<div style="margin-top:14px;background:var(--g-pale);border-radius:var(--rsm);padding:10px 13px;font-size:.73rem;color:var(--txt-mid);line-height:1.8">'
+        +'<strong>Main Admin:</strong> Full access password<br>'
+        +'<strong>Family Admin:</strong> Contact your family admin for password'
+      +'</div>'
+      +'</div>';
+    return;
+  }
+
+  // ── MAIN ADMIN PANEL ──
+  if(S.adminLevel==='main'){
+    el.innerHTML='<div class="adm-panel">'
+      +'<div style="background:var(--g-deep);border-radius:var(--r);padding:13px 16px;margin-bottom:11px;display:flex;align-items:center;gap:10px">'
+        +'<span style="font-size:1.4rem">⚙️</span>'
+        +'<div><div style="font-family:\'Cinzel\',serif;font-size:.86rem;color:#fff;font-weight:600">Main Administrator</div>'
+        +'<div style="font-size:.72rem;color:var(--gold-lt)">Full access — all families</div></div>'
+      +'</div>'
+      +'<div class="adm-sec"><div class="adm-sec-t">📤 Export Data</div><div class="exp-grid">'
+        +'<button class="exp-btn" onclick="expJSON()"><span class="ei">💾</span>JSON Backup</button>'
+        +'<button class="exp-btn" onclick="expPDF()"><span class="ei">📄</span>PDF Booklet</button>'
+        +'<button class="exp-btn" onclick="expDataPDF()"><span class="ei">📋</span>Data PDF</button>'
+        +'<button class="exp-btn" onclick="expExcel()"><span class="ei">📊</span>Excel</button>'
+        +'<button class="exp-btn" onclick="expImg()"><span class="ei">🖼️</span>Screenshot</button>'
+      +'</div></div>'
+      +'<div class="adm-sec"><div class="adm-sec-t">📥 Import JSON</div>'
+        +'<input type="file" accept=".json" onchange="impJSON(this)" style="width:100%;font-family:\'Nunito\',sans-serif;font-size:.8rem">'
+      +'</div>'
+      +'<div class="adm-sec"><div class="adm-sec-t">🔑 Change Main Password</div>'
+        +'<div class="fgrp"><label class="flbl">New Password</label><input class="fin" type="password" id="np-in" placeholder="Min 6 chars"></div>'
+        +'<button class="btn btn-out" onclick="chgPass()">Update Password</button>'
+      +'</div>'
+      +'<div class="adm-sec"><div class="adm-sec-t">⚠️ Reset All Data</div>'
+        +'<button class="btn btn-full" style="background:#fff;border:2px solid #dc3545;color:#dc3545;font-family:\'Nunito\',sans-serif;font-size:.86rem;font-weight:700;padding:9px;border-radius:var(--rsm);cursor:pointer;width:100%" onclick="resetAll()">🔄 Reset to Original Data</button>'
+      +'</div>'
+      +'<div class="adm-sec" style="background:var(--g-pale);border-color:var(--g-mid)">'
+        +'<div class="adm-sec-t">💡 How to Edit Members</div>'
+        +'<p style="font-size:.81rem;color:var(--txt-mid);line-height:1.7">• Go to <strong>Tree</strong> or <strong>Search</strong><br>• Tap any person to view details<br>• Use ✏️ Edit · ➕ Add Child · 🗑️ Delete</p>'
+      +'</div>'
+      +'<div style="padding:0 14px 14px"><button class="btn btn-out btn-full" onclick="adminOut()">🔒 Logout</button></div>'
+      +'</div>';
+    return;
+  }
+
+  // ── FAMILY ADMIN PANEL ──
+  const branch=getFamBranch();
+  const bname=branch?branch.name:'Family';
+  const bnameE=esc(bname);
+  const bc=branch?countAll(branch):0;
+  el.innerHTML='<div class="adm-panel">'
+    +'<div style="background:var(--g-mid);border-radius:var(--r);padding:13px 16px;margin-bottom:11px;display:flex;align-items:center;gap:10px">'
+      +'<span style="font-size:1.4rem">👨‍👩‍👧</span>'
+      +'<div><div style="font-family:\'Cinzel\',serif;font-size:.86rem;color:#fff;font-weight:600">'+bnameE+' Family Admin</div>'
+      +'<div style="font-size:.72rem;color:var(--gold-lt)">'+bc+' members · Edit your family only</div></div>'
+    +'</div>'
+    +'<div class="adm-sec"><div class="adm-sec-t">📤 Export Your Family</div><div class="exp-grid">'
+      +'<button class="exp-btn" onclick="expFamPDF()"><span class="ei">📄</span>PDF Booklet</button>'
+      +'<button class="exp-btn" onclick="expFamDataPDF()"><span class="ei">📋</span>Data PDF</button>'
+      +'<button class="exp-btn" onclick="expFamExcel()"><span class="ei">📊</span>Excel</button>'
+      +'<button class="exp-btn" onclick="expFamJSON()"><span class="ei">💾</span>JSON Backup</button>'
+      +'<button class="exp-btn" onclick="expImg()"><span class="ei">🖼️</span>Screenshot</button>'
+    +'</div></div>'
+    +'<div class="adm-sec" style="background:var(--g-pale);border-color:var(--g-mid)">'
+      +'<div class="adm-sec-t">✏️ How to Edit Your Family</div>'
+      +'<p style="font-size:.81rem;color:var(--txt-mid);line-height:1.7">• Go to <strong>Tree</strong> or <strong>Search</strong><br>• Tap any member from <strong>'+bnameE+'</strong> family<br>• Edit name, biodata, photo, add children<br>• <em>You can only edit your own family branch</em></p>'
+    +'</div>'
+    +'<div style="padding:0 14px 14px"><button class="btn btn-out btn-full" onclick="adminOut()">🔒 Logout</button></div>'
+    +'</div>';
+}
+
+let _adminRole='main';
+function switchRole(r){
+  _adminRole=r;
+  document.getElementById('role-main').classList.toggle('active',r==='main');
+  document.getElementById('role-fam').classList.toggle('active',r==='family');
+  const fw=document.getElementById('fam-sel-wrap');
+  if(fw)fw.style.display=r==='family'?'block':'none';
+  const inp=document.getElementById('ap-in');
+  if(inp){inp.value='';inp.placeholder=r==='main'?'Main admin password':'First letter + @2026';}
+}
+
+function adminIn(){
+  const inp=document.getElementById('ap-in');
+  const pw=inp.value.trim();
+  if(!pw){toast('❌ Enter password');return;}
+  if(_adminRole==='main'){
+    const mainPw=localStorage.getItem(PKEY)||MAIN_PW;
+    if(pw===mainPw){
+      S.adminLevel='main';S.adminFamily=null;S.isAdmin=true;
+      document.body.classList.add('admin-on');
+      document.getElementById('adm-bar').innerHTML='⚙️ MAIN ADMIN &nbsp;<button class="adm-bar-out" onclick="adminOut()">LOGOUT</button>';
+      document.getElementById('adm-bar').style.display='block';
+      toast('✅ Main Admin activated');rAdmin();
+    } else {toast('❌ Wrong password');inp.value='';}
+  } else {
+    const selEl=document.getElementById('fam-sel');
+    if(!selEl){toast('❌ Select family first');return;}
+    const famId=selEl.value;
+    const famNd=find(famId);
+    if(!famNd){toast('❌ Family not found');return;}
+    const expected=famPW(famNd);
+    if(pw===expected){
+      S.adminLevel='family';S.adminFamily=famId;S.isAdmin=true;
+      document.body.classList.add('admin-on');
+      document.getElementById('adm-bar').innerHTML='👨‍👩‍👧 '+esc(famNd.name)+' FAMILY ADMIN &nbsp;<button class="adm-bar-out" onclick="adminOut()">LOGOUT</button>';
+      document.getElementById('adm-bar').style.display='block';
+      toast('✅ Family Admin: '+famNd.name);rAdmin();
+    } else {toast('❌ Wrong password');inp.value='';}
+  }
+}
+
+function adminOut(){
+  S.isAdmin=false;S.adminLevel=null;S.adminFamily=null;_adminRole='main';
+  document.body.classList.remove('admin-on');
+  document.getElementById('adm-bar').style.display='none';
+  toast('🔒 Logged out');rAdmin();
+}
+function chgPass(){
+  const v=document.getElementById('np-in').value.trim();
+  if(v.length<6){toast('❌ Min 6 characters');return;}
+  localStorage.setItem(PKEY,v);toast('✅ Main password updated');
+  document.getElementById('np-in').value='';
+}
+function resetAll(){
+  if(!confirm('Reset ALL data to original? Cannot be undone!'))return;
+  S.data=JSON.parse(JSON.stringify(SEED));save();toast('✅ Reset complete');rHome();
+}
+
+/* family admin exports */
+function expFamJSON(){
+  const b=getFamBranch();if(!b)return;
+  const blob=new Blob([JSON.stringify(b,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=u;a.download='family_'+b.name.replace(/\s+/g,'_')+'_'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();URL.revokeObjectURL(u);toast('✅ JSON exported');
+}
+async function expFamPDF(){
+  if(typeof window.jspdf==='undefined'){toast('⏳ Loading PDF library…');setTimeout(expFamPDF,1500);return;}
+  go('booklet');
+  const idx=S.data.children.findIndex(c=>c.id===S.adminFamily);
+  if(idx>=0)S.slide=idx+1;
+  updSlide();
+  await new Promise(r=>setTimeout(r,300));
+  expPDF();
+}
+
+const GL=['Datuk & Nenek','Anak','Cucu','Cicit','Piut'];
+function gl(g){return GL[g]||'Gen '+g}
+function ini(n){return n.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}
+function esc(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function getBranch(id){
+  if(id==='root')return 'Root';
+  const nd=find(id);if(!nd)return '';
+  if(nd.gen===1)return nd.name;
+  const path=pathTo(id);
+  for(const pid of path){const pnd=find(pid);if(pnd&&pnd.gen===1)return pnd.name;}
+  return '';
+}
+
+function all(nd,ar=[]){ar.push(nd);(nd.children||[]).forEach(c=>all(c,ar));return ar}
+function find(id,nd=S.data){if(nd.id===id)return nd;for(const c of(nd.children||[])){const f=find(id,c);if(f)return f}return null}
+function pathTo(id){const path=[];function w(nd){if(nd.id===id){path.push(nd.id);return true}for(const c of(nd.children||[])){if(w(c)){path.push(nd.id);return true}}return false}w(S.data);return path}
+function countGen(g,nd=S.data){let n=(nd.gen===g)?1:0;(nd.children||[]).forEach(c=>{n+=countGen(g,c)});return n}
+function countAll(nd=S.data){return 1+(nd.children||[]).reduce((s,c)=>s+countAll(c),0)}
+
+function save(){try{localStorage.setItem(DKEY,JSON.stringify(S.data))}catch(e){}}
+function load(){try{const d=localStorage.getItem(DKEY);if(d){S.data=JSON.parse(d);return}}catch(e){}S.data=JSON.parse(JSON.stringify(SEED))}
+
+function toast(msg,dur=2600){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur)}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function go(v){
+  S.view=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.getElementById('nav-'+v).classList.add('active');
+  if(v==='home')rHome();
+  else if(v==='tree')rTree();
+  else if(v==='search')rSearch();
+  else if(v==='booklet')rBooklet();
+  else if(v==='chart')rChart();
+  else if(v==='admin')rAdmin();
+}
+
+/* ═══════════════════════════════════════════
+   HOME
+═══════════════════════════════════════════ */
+function rHome(){
+  const tot=countAll(),g1=S.data.children.length,g2=countGen(2),g3=countGen(3),g4=countGen(4);
+  document.getElementById('hdr-chips').innerHTML=
+    '<span class="hdr-chip">'+tot+' Members</span><span class="hdr-chip">'+g1+' Branches</span><span class="hdr-chip">5 Generations</span>';
+
+  const avSt=S.data.photo?'background-image:url('+S.data.photo+');background-size:cover;background-position:center;font-size:0':'';
+  const branches=S.data.children.map((b,i)=>{
+    const bc=countAll(b);
+    return '<div class="branch-item" onclick="go(\'tree\');setTimeout(()=>jumpTo(\''+b.id+'\'),80)">'
+      +'<div class="br-num">'+(i+1)+'</div>'
+      +'<div class="br-info"><div class="br-name">'+esc(b.name)+'</div>'+(b.spouse?'<div class="br-sp">& '+esc(b.spouse)+'</div>':'')+'</div>'
+      +'<div class="br-cnt">'+bc+' ahli</div></div>';
+  }).join('');
+
+  document.getElementById('view-home').innerHTML=
+    '<div class="home-hero star-bg">'
+    +'<div class="root-avatar" style="'+avSt+'" onclick="detail(\'root\')">'+(S.data.photo?'':'🕌')+'</div>'
+    +'<div class="home-name">Keluarga Hj Abdullah</div>'
+    +'<div class="home-sub">& Hjh Che Som</div></div>'
+    +'<div class="stats-grid">'
+    +'<div class="stat-card wide"><div class="stat-num">'+tot+'</div><div class="stat-lbl">Total Family Members</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+g1+'</div><div class="stat-lbl">Anak (Children)</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+g2+'</div><div class="stat-lbl">Cucu</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+g3+'</div><div class="stat-lbl">Cicit</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+g4+'</div><div class="stat-lbl">Piut</div></div>'
+    +'</div>'
+    +'<div class="sec-title">Family Branches</div>'
+    +'<div class="branch-list">'+branches+'</div>';
+}
+
+/* ═══════════════════════════════════════════
+   TREE
+═══════════════════════════════════════════ */
+function rTree(){
+  const pills=['All','Anak','Cucu','Cicit','Piut'].map((lb,i)=>{
+    const fv=i===0?-1:i;
+    return '<button class="gen-pill'+(S.genFilter===fv?' active':'')+'" onclick="setGF('+fv+')">'+lb+'</button>';
+  }).join('');
+  document.getElementById('view-tree').innerHTML=
+    '<div class="tree-ctrl"><div class="gen-scroll">'+pills+'</div>'
+    +'<button class="xpall-btn" onclick="xpAll()">⬡ Expand All</button></div>'
+    +'<div class="tree-wrap" id="tree-wrap">'+rNode(S.data,true)+'</div>';
+}
+
+function rNode(nd,isRoot){
+  const hasKids=nd.children&&nd.children.length>0;
+  const xp=S.expanded.has(nd.id);
+  const hl=S.hlPath.includes(nd.id);
+  if(S.genFilter!==-1&&nd.gen>S.genFilter)return'';
+  const TLINE=['#C8A84B','#1A6B3A','#1A7BAA','#8B3B8B','#BA4B1B'];
+  const lc=TLINE[Math.min(nd.gen,TLINE.length-1)];
+  const avSt=nd.photo?'background-image:url('+nd.photo+');background-size:cover;background-position:center;font-size:0':'';
+  const kids=(hasKids&&xp)?'<div class="node-kids" style="--plc:'+lc+'">'+nd.children.map(c=>rNode(c,false)).join('')+'</div>':'';
+  const xpBtn=(hasKids&&(S.genFilter===-1||nd.gen<S.genFilter))?
+    '<button class="xp-btn'+(xp?' open':'')+'" onclick="xpNode(\''+nd.id+'\')">'
+    +'<span class="xp-icon">▼</span><span class="xp-cnt">'+nd.children.length+'</span></button>':'';
+  const addBtn=canEdit(nd.id)?'<button class="add-ch-btn" onclick="openAdd(\''+nd.id+'\')" title="Add child">+</button>':'';
+  return '<div class="tree-node" id="nd-'+nd.id+'" style="--lc:'+lc+'">'
+    +'<div class="node-row">'
+    +'<div class="node-card'+(isRoot?' root-card':'')+(hl?' hl':'')+'" onclick="detail(\''+nd.id+'\')">'
+    +'<div class="node-av" style="'+avSt+'">'+(nd.photo?'':ini(nd.name))+'</div>'
+    +'<div class="node-info"><div class="node-name">'+esc(nd.name)+'</div>'
+    +(nd.spouse?'<div class="node-sp">& '+esc(nd.spouse)+'</div>':'')
+    +'<div class="gen-badge">'+gl(nd.gen)+'</div></div></div>'
+    +xpBtn+addBtn+'</div>'+kids+'</div>';
+}
+
+function xpNode(id){if(S.expanded.has(id))S.expanded.delete(id);else S.expanded.add(id);const w=document.getElementById('tree-wrap');if(w)w.innerHTML=rNode(S.data,true)}
+function setGF(v){S.genFilter=v;rTree()}
+function xpAll(){const a=all(S.data);const any=a.some(pp=>S.expanded.has(pp.id)&&pp.id!=='root'&&pp.children&&pp.children.length>0);if(any){S.expanded.clear();S.expanded.add('root')}else{a.forEach(pp=>{if(pp.children&&pp.children.length)S.expanded.add(pp.id)})}rTree()}
+function jumpTo(id){S.expanded.add('root');S.expanded.add(id);rTree();setTimeout(()=>{const el=document.getElementById('nd-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},120)}
+
+/* ═══════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════ */
+function rSearch(){
+  document.getElementById('view-search').innerHTML=
+    '<div class="srch-hdr"><div class="srch-wrap"><span class="srch-ico">🔍</span>'
+    +'<input class="srch-in" type="text" id="srch-in" placeholder="Search by name, occupation, location…" '
+    +'value="'+S.query+'" oninput="doSearch(this.value)"></div></div>'
+    +'<div id="srch-res" class="srch-results">'+buildResults(S.query)+'</div>';
+  setTimeout(()=>{const el=document.getElementById('srch-in');if(el)el.focus()},100);
+}
+
+function doSearch(q){S.query=q;const res=document.getElementById('srch-res');if(res)res.innerHTML=buildResults(q)}
+
+function buildResults(q){
+  const people=all(S.data);
+  let list=people;
+  if(q&&q.length>=2){
+    const lq=q.toLowerCase();
+    list=people.filter(pp=>pp.name.toLowerCase().includes(lq)||(pp.spouse&&pp.spouse.toLowerCase().includes(lq))||(pp.biodata&&((pp.biodata.occupation&&pp.biodata.occupation.toLowerCase().includes(lq))||(pp.biodata.location&&pp.biodata.location.toLowerCase().includes(lq)))));
+  }
+  if(!list.length)return'<div class="srch-empty"><div class="ei">🔍</div><p>No results for "<strong>'+esc(q)+'</strong>"</p></div>';
+  const lbl='<div class="srch-label">'+(q&&q.length>=2?list.length+' result'+(list.length!==1?'s':''):all(S.data).length+' members')+'</div>';
+  return lbl+list.map(pp=>{
+    const avSt=pp.photo?'background-image:url('+pp.photo+');background-size:cover;background-position:center;font-size:0':'';
+    const hl=(s)=>{if(!q||q.length<2)return esc(s);const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return esc(s).replace(re,'<mark>$1</mark>')};
+    return '<div class="srch-item" onclick="detail(\''+pp.id+'\')">'
+      +'<div class="node-av" style="'+avSt+';width:38px;height:38px;flex-shrink:0">'+(pp.photo?'':ini(pp.name))+'</div>'
+      +'<div style="flex:1;min-width:0"><div class="srch-name">'+hl(pp.name)+'</div>'
+      +'<div class="srch-meta">'+gl(pp.gen)+(pp.spouse?' · & '+hl(pp.spouse):'')+(pp.biodata&&pp.biodata.location?' · '+esc(pp.biodata.location):'')+'</div></div>'
+      +'<span style="color:var(--txt-lt)">›</span></div>';
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   BOOKLET
+═══════════════════════════════════════════ */
+function rBooklet(){
+  const branches=[null,...S.data.children];
+  const tot=branches.length;
+  const slides=branches.map((b,i)=>b?rBranchSlide(b,i,tot):rCoverSlide()).join('');
+  document.getElementById('view-booklet').innerHTML=
+    '<div class="bklt-bar">'
+    +'<div class="bklt-navs"><button class="bklt-nb" id="bklt-p" onclick="bPrev()">◀</button></div>'
+    +'<div style="display:flex;align-items:center;gap:9px">'
+    +'<span class="bklt-prog" id="bklt-prog"></span>'
+    +'<button class="fs-btn" onclick="expBookletPDF()" style="background:var(--gold-pale);border-color:var(--gold);color:var(--g-deep)">📄 PDF Booklet</button>'
+    +'<button class="fs-btn" onclick="expDataPDF()" style="background:var(--g-pale);border-color:var(--g-deep);color:var(--g-deep)">📋 Data PDF</button>'
+    +'<button class="fs-btn" onclick="expExcel()" style="background:#EBF5EB;border-color:#217346;color:#217346">📊 Excel</button>'
+    +'<button class="fs-btn" onclick="toggleFS()">⛶ Fullscreen</button></div>'
+    +'<div class="bklt-navs"><button class="bklt-nb" id="bklt-n" onclick="bNext()">▶</button></div></div>'
+    +'<div class="bklt-slides">'+slides+'</div>';
+  updSlide();
+}
+
+function rCoverSlide(){
+  const tot=countAll(),g1=S.data.children.length;
+  return '<div class="slide" id="sl-0"><div class="cover-card">'
+    +'<div class="cov-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>'
+    +'<div class="cov-orn"><div class="cov-orn-l"></div><div class="cov-star">✦</div><div class="cov-orn-l rev"></div></div>'
+    +'<div class="cov-title">Keluarga<br>Hj Abdullah</div>'
+    +'<div class="cov-sub">& Hjh Che Som</div>'
+    +'<div class="cov-orn"><div class="cov-orn-l"></div><div class="cov-star">✦</div><div class="cov-orn-l rev"></div></div>'
+    +'<div class="cov-stats">'
+    +'<div><div class="cov-st-num">'+g1+'</div><div class="cov-st-lbl">Children</div></div>'
+    +'<div><div class="cov-st-num">'+tot+'</div><div class="cov-st-lbl">Members</div></div>'
+    +'<div><div class="cov-st-num">5</div><div class="cov-st-lbl">Generations</div></div>'
+    +'</div></div></div>';
+}
+
+function rBranchSlide(b,si,tot){
+  const bc=countAll(b);
+  // b.gen===1 (Anak), children of b are Cucu (gen=2), grandchildren are Cicit (gen=3+)
+  const g2=b.children?b.children.length:0;
+  const g3plus=(b.children||[]).reduce((sum,ch)=>sum+countAll(ch)-1,0);
+  const cards=(b.children||[]).map(ch=>{
+    const gk=ch.children||[];
+    const kidsHtml=gk.length?gk.map(k=>'<span class="kid-tag">'+esc(k.name)+'</span>').join(''):'<span style="font-size:.7rem;color:var(--txt-lt);font-style:italic">—</span>';
+    return '<div class="fam-card"><div class="fc-name">'+esc(ch.name)+'</div>'+(ch.spouse?'<div class="fc-sp">& '+esc(ch.spouse)+'</div>':'')
+      +'<div class="fc-kids-lbl">Children ('+gk.length+')</div><div class="fc-kids">'+kidsHtml+'</div></div>';
+  }).join('');
+  return '<div class="slide" id="sl-'+si+'">'
+    +'<div class="slide-hdr"><div class="slide-num">BRANCH '+si+' / '+(tot-1)+'</div>'
+    +'<div class="slide-title">'+esc(b.name)+'</div>'+(b.spouse?'<div class="slide-sp">& '+esc(b.spouse)+'</div>':'')
+    +'<div class="slide-stats-row">'
+    +'<div><div class="sl-st-num">'+bc+'</div><div class="sl-st-lbl">Total</div></div>'
+    +'<div><div class="sl-st-num">'+g2+'</div><div class="sl-st-lbl">Cucu</div></div>'
+    +'<div><div class="sl-st-num">'+g3plus+'</div><div class="sl-st-lbl">Cicit+</div></div>'
+    +'</div></div>'+(cards?'<div class="fam-grid">'+cards+'</div>':'<div style="text-align:center;padding:20px;color:var(--txt-lt);font-style:italic">No children recorded</div>')+'</div>';
+}
+
+function updSlide(){
+  const tot=S.data.children.length+1;
+  document.querySelectorAll('.slide').forEach((el,i)=>el.classList.toggle('active',i===S.slide));
+  const prog=document.getElementById('bklt-prog');if(prog)prog.textContent=(S.slide+1)+' / '+tot;
+  const pp=document.getElementById('bklt-p'),nn=document.getElementById('bklt-n');
+  if(pp)pp.disabled=S.slide===0;if(nn)nn.disabled=S.slide===tot-1;
+}
+function bPrev(){if(S.slide>0){S.slide--;updSlide()}}
+function bNext(){const tot=S.data.children.length+1;if(S.slide<tot-1){S.slide++;updSlide()}}
+function toggleFS(){
+  if(document.fullscreenElement){document.exitFullscreen();document.body.classList.remove('fs-on')}
+  else{const el=document.getElementById('view-booklet');if(el.requestFullscreen)el.requestFullscreen();document.body.classList.add('fs-on')}
+}
+let txStart=0;
+document.addEventListener('touchstart',e=>{txStart=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(S.view!=='booklet')return;const dx=e.changedTouches[0].clientX-txStart;if(Math.abs(dx)>48){dx<0?bNext():bPrev()}},{passive:true});
+
+/* ═══════════════════════════════════════════
+   DETAIL MODAL
+═══════════════════════════════════════════ */
+function detail(id){
+  const nd=find(id);if(!nd)return;
+  document.getElementById('m-title').textContent='Family Member';
+  const bd=nd.biodata||{};
+  const avSt=nd.photo?'background-image:url('+nd.photo+');background-size:cover;background-position:center;font-size:0':'background:linear-gradient(135deg,var(--g-pale),var(--gold-pale))';
+  const hasKids=nd.children&&nd.children.length>0;
+  const fields=[
+    {l:'Date of Birth',v:bd.dob},
+    {l:'Date of Passing',v:bd.dod},
+    {l:'Occupation',v:bd.occupation},
+    {l:'Location',v:bd.location}
+  ];
+  const fHtml=fields.map(f=>'<div class="bd-field"><div class="bd-lbl">'+f.l+'</div><div class="bd-val'+(f.v?'':' empty')+'">'+(f.v?esc(f.v):'Not recorded')+'</div></div>').join('');
+  const notesHtml=bd.notes?'<div class="bd-field full"><div class="bd-lbl">Notes</div><div class="bd-val">'+esc(bd.notes)+'</div></div>':'';
+  const kidsHtml=hasKids?'<div class="ch-title">Children ('+nd.children.length+')</div><div class="ch-chips">'+nd.children.map(c=>'<span class="ch-chip" onclick="detail(\''+c.id+'\')">'+esc(c.name)+'</span>').join('')+'</div>':'';
+  const admBtns=canEdit(id)?'<button class="btn btn-gold" onclick="openEdit(\''+id+'\')">✏️ Edit</button>'
+    +'<button class="btn btn-out" onclick="openAdd(\''+id+'\')">➕ Add Child</button>'
+    +(id!=='root'&&S.adminLevel==='main'?'<button class="btn btn-red" onclick="delPerson(\''+id+'\')">🗑️</button>':''):'';
+  const traceBtn=id!=='root'?'<button class="btn btn-out" onclick="traceIt(\''+id+'\')">🔗 Trace Lineage</button>':'';
+  document.getElementById('m-body').innerHTML=
+    '<div class="p-hero"><div class="p-av" style="'+avSt+'">'+(nd.photo?'':ini(nd.name))+'</div>'
+    +'<div><div class="p-name">'+esc(nd.name)+'</div>'+(nd.spouse?'<div class="p-sp">& '+esc(nd.spouse)+'</div>':'')
+    +'<span class="p-badge">'+gl(nd.gen)+'</span>'+(hasKids?'<span class="p-badge" style="background:var(--gold-pale);color:var(--g-deep)">'+nd.children.length+' children</span>':'')+'</div></div>'
+    +(bd.notes?'<div style="background:var(--gold-pale);border-radius:var(--rsm);padding:9px 13px;margin-bottom:13px;font-size:.83rem;color:var(--txt)">'+esc(bd.notes)+'</div>':'')
+    +'<div class="bd-grid">'+fHtml+notesHtml+'</div>'
+    +kidsHtml
+    +'<div class="m-actions">'+traceBtn+admBtns+'</div>';
+  document.getElementById('modal-ov').classList.remove('hidden');
+}
+
+function traceIt(id){
+  S.hlPath=pathTo(id);closeModal();go('tree');
+  S.hlPath.forEach(pid=>S.expanded.add(pid));
+  const nd=find(id);toast('🔗 Lineage: '+(nd?nd.name:''));
+  setTimeout(()=>{const el=document.getElementById('nd-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},200);
+  setTimeout(()=>{S.hlPath=[];const w=document.getElementById('tree-wrap');if(w)w.innerHTML=rNode(S.data,true)},6000);
+}
+
+function closeModal(e){
+  if(e&&e.target&&e.target!==document.getElementById('modal-ov'))return;
+  document.getElementById('modal-ov').classList.add('hidden');
+}
+
+/* ═══════════════════════════════════════════
+   EDIT FORM
+═══════════════════════════════════════════ */
+function openEdit(id){
+  const nd=find(id);if(!nd)return;
+  const bd=nd.biodata||{};
+  document.getElementById('m-title').textContent='Edit Member';
+  const avSt=nd.photo?'background-image:url('+nd.photo+');background-size:cover;background-position:center;font-size:0':'background:var(--g-pale)';
+  document.getElementById('m-body').innerHTML=
+    '<div style="text-align:center;margin-bottom:18px">'
+    +'<div class="p-av" id="ed-av" style="'+avSt+';cursor:pointer;margin:0 auto;width:80px;height:80px;font-size:1.5rem" onclick="document.getElementById(\'pi\').click()">'
+    +(nd.photo?'':ini(nd.name))+'</div>'
+    +'<div style="font-size:.72rem;color:var(--txt-lt);margin-top:5px">Tap to change photo</div>'
+    +'<input type="file" id="pi" accept="image/*" style="display:none" onchange="upPhoto(\''+id+'\',this)">'
+    +(nd.photo?'<button onclick="rmPhoto(\''+id+'\')" style="margin-top:4px;font-size:.7rem;color:#dc3545;background:none;border:none;cursor:pointer">Remove photo</button>':'')
+    +'</div>'
+    +'<div class="fgrp"><label class="flbl">Full Name *</label><input class="fin" id="ed-n" value="'+esc(nd.name)+'"></div>'
+    +'<div class="fgrp"><label class="flbl">Spouse Name</label><input class="fin" id="ed-s" value="'+esc(nd.spouse||'')+'"></div>'
+    +'<div class="fgrp"><label class="flbl">Date of Birth</label><input class="fin" id="ed-db" value="'+esc(bd.dob||'')+'" placeholder="e.g. 1 Jan 1960"></div>'
+    +'<div class="fgrp"><label class="flbl">Date of Passing</label><input class="fin" id="ed-dd" value="'+esc(bd.dod||'')+'" placeholder="Leave blank if alive"></div>'
+    +'<div class="fgrp"><label class="flbl">Occupation</label><input class="fin" id="ed-oc" value="'+esc(bd.occupation||'')+'" placeholder="e.g. Engineer, Teacher"></div>'
+    +'<div class="fgrp"><label class="flbl">Location / Hometown</label><input class="fin" id="ed-lc" value="'+esc(bd.location||'')+'" placeholder="e.g. Kuala Terengganu"></div>'
+    +'<div class="fgrp"><label class="flbl">Notes</label><textarea class="ftxt" id="ed-nt">'+esc(bd.notes||'')+'</textarea></div>'
+    +'<div style="display:flex;gap:7px">'
+    +'<button class="btn btn-green" style="flex:1" onclick="saveEdit(\''+id+'\')">💾 Save</button>'
+    +'<button class="btn btn-out" onclick="detail(\''+id+'\')">Cancel</button></div>';
+}
+
+function upPhoto(id,inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const MAX=800;
+      const canvas=document.createElement('canvas');
+      let w=img.width,h=img.height;
+      if(w>MAX||h>MAX){const sc=MAX/Math.max(w,h);w=Math.round(w*sc);h=Math.round(h*sc);}
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      const compressed=canvas.toDataURL('image/jpeg',0.72);
+      const nd=find(id);
+      if(nd){
+        nd.photo=compressed;
+        try{save();openEdit(id);toast('✅ Photo updated');}
+        catch(e){nd.photo=null;toast('❌ Photo too large — try a smaller image');}
+      }
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+function rmPhoto(id){const nd=find(id);if(nd){nd.photo=null;save();openEdit(id);toast('Photo removed')}}
+function saveEdit(id){
+  const nd=find(id);if(!nd)return;
+  const n=document.getElementById('ed-n').value.trim();if(!n){toast('❌ Name required');return}
+  nd.name=n;nd.spouse=document.getElementById('ed-s').value.trim()||null;
+  nd.biodata={dob:document.getElementById('ed-db').value.trim(),dod:document.getElementById('ed-dd').value.trim(),occupation:document.getElementById('ed-oc').value.trim(),location:document.getElementById('ed-lc').value.trim(),notes:document.getElementById('ed-nt').value.trim()};
+  save();closeModal();toast('✅ Saved: '+nd.name);
+  if(S.view==='tree')rTree();else if(S.view==='home')rHome();
+}
+
+/* ═══════════════════════════════════════════
+   ADD MEMBER
+═══════════════════════════════════════════ */
+function openAdd(pid){
+  const par=find(pid);if(!par)return;
+  document.getElementById('m-title').textContent='Add Family Member';
+  document.getElementById('m-body').innerHTML=
+    '<div style="background:var(--g-pale);border-radius:var(--rsm);padding:9px 13px;margin-bottom:15px;font-size:.82rem;color:var(--g-deep)">Adding child to: <strong>'+par.name+'</strong></div>'
+    +'<div class="fgrp"><label class="flbl">Full Name *</label><input class="fin" id="ad-n" placeholder="Full name" autofocus></div>'
+    +'<div class="fgrp"><label class="flbl">Spouse Name</label><input class="fin" id="ad-s" placeholder="Optional"></div>'
+    +'<div class="fgrp"><label class="flbl">Date of Birth</label><input class="fin" id="ad-db" placeholder="e.g. 15 Mar 1990"></div>'
+    +'<div class="fgrp"><label class="flbl">Occupation</label><input class="fin" id="ad-oc" placeholder="e.g. Student"></div>'
+    +'<div class="fgrp"><label class="flbl">Location</label><input class="fin" id="ad-lc" placeholder="e.g. Kuala Lumpur"></div>'
+    +'<div style="display:flex;gap:7px">'
+    +'<button class="btn btn-green" style="flex:1" onclick="saveAdd(\''+pid+'\')">➕ Add</button>'
+    +'<button class="btn btn-out" onclick="closeModal()">Cancel</button></div>';
+}
+function saveAdd(pid){
+  const nm=document.getElementById('ad-n').value.trim();if(!nm){toast('❌ Name required');return}
+  const par=find(pid);if(!par)return;
+  const nid='u_'+Date.now();
+  const np=p(nid,nm,document.getElementById('ad-s').value.trim()||null,par.gen+1,[]);
+  np.biodata={dob:document.getElementById('ad-db').value.trim(),dod:'',occupation:document.getElementById('ad-oc').value.trim(),location:document.getElementById('ad-lc').value.trim(),notes:''};
+  if(!par.children)par.children=[];
+  par.children.push(np);save();closeModal();toast('✅ Added: '+nm);
+  if(S.view==='tree')rTree();else if(S.view==='home')rHome();
+}
+function delPerson(id){
+  if(!confirm('Delete this person + all their children?'))return;
+  const nm=find(id)?.name||'';
+  function rm(par,tid){if(!par.children)return false;const i=par.children.findIndex(c=>c.id===tid);if(i!==-1){par.children.splice(i,1);return true}return par.children.some(c=>rm(c,tid))}
+  rm(S.data,id);save();closeModal();toast('Removed: '+nm);
+  if(S.view==='tree')rTree();else if(S.view==='home')rHome();
+}
+
+/* ═══════════════════════════════════════════
+   EXPORT
+═══════════════════════════════════════════ */
+function expJSON(){
+  const b=new Blob([JSON.stringify(S.data,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(b);const a=document.createElement('a');
+  a.href=u;a.download='keluarga_hjabdullah_'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(u);toast('✅ JSON exported');
+}
+function impJSON(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!d.id||!d.name||typeof d.gen==='undefined')throw'Missing required fields';
+      if(d.children&&!Array.isArray(d.children))throw'Invalid children field';
+      S.data=d;save();toast('✅ Data imported');rHome();
+    }catch(err){toast('❌ Invalid JSON: '+(typeof err==='string'?err:err.message||'Parse error'));}
+  };r.readAsText(f);
+}
+async function expPDF(){expBookletPDF();}
+
+/* ── helper: capture element to jsPDF (A4, landscape or portrait) ── */
+async function captureToPage(pdf,el,landscape,firstPage){
+  if(!el)return;
+  try{
+    const orient=landscape?'l':'p';
+    if(!firstPage)pdf.addPage(orient==='l'?[297,210]:[210,297],orient);
+    const pw=pdf.internal.pageSize.getWidth();
+    const ph=pdf.internal.pageSize.getHeight();
+    const cv=await html2canvas(el,{scale:2,useCORS:true,logging:false,allowTaint:true,backgroundColor:'#F7F3EB'});
+    const img=cv.toDataURL('image/png');
+    const ratio=cv.width/cv.height;
+    let iw=pw,ih=pw/ratio;
+    if(ih>ph){ih=ph;iw=ph*ratio;}
+    const mx=(pw-iw)/2,my=(ph-ih)/2;
+    pdf.addImage(img,'PNG',mx,my,iw,ih);
+  }catch(e){console.error('Capture failed:',e);}
+}
+
+async function expBookletPDF(){
+  if(typeof window.jspdf==='undefined'){toast('⏳ Loading PDF…');setTimeout(expBookletPDF,1500);return;}
+  const{jsPDF}=window.jspdf;
+  toast('⏳ Building PDF — this may take a minute…');
+
+  const prevView=S.view,prevSlide=S.slide,prevMode=CM.mode,prevBranch=CM.splitBranch;
+  const prevXp=new Set(CM.splitExpanded),prevDrillXp=new Set(CM.expanded);
+
+  const A4P=[210,297],A4L=[297,210];
+  const pdf=new jsPDF('p','mm',A4P);
+  let firstPage=true;
+
+  // helper: add page with orientation
+  function addBlankPage(landscape){
+    if(firstPage){firstPage=false;if(landscape)pdf.deletePage(1),pdf.addPage(A4L,'l');}
+    else pdf.addPage(landscape?A4L:A4P,landscape?'l':'p');
+  }
+
+  // helper: capture element into current PDF page, scaled to fit A4
+  async function cap(el,landscape){
+    if(!el)return;
+    try{
+      addBlankPage(landscape);
+      const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+      // get real bg color from element
+      const elBg=window.getComputedStyle(el).backgroundColor;
+      const bg=(elBg&&elBg!=='rgba(0, 0, 0, 0)'&&elBg!=='transparent')?elBg:'#F7F3EB';
+      const cv=await html2canvas(el,{
+        scale:2,useCORS:true,logging:false,allowTaint:true,
+        backgroundColor:bg,
+        onclone:(doc)=>{
+          // inline all CSS variables into cloned doc root so colors render correctly
+          const src=window.getComputedStyle(document.documentElement);
+          const vars=['--g-deep','--g-mid','--g-light','--g-pale','--gold','--gold-lt','--gold-pale','--cream','--white','--txt','--txt-mid','--txt-lt','--bdr','--shadow-sm','--shadow','--r','--rsm'];
+          vars.forEach(v=>{const val=src.getPropertyValue(v).trim();if(val)doc.documentElement.style.setProperty(v,val);});
+          // force background on body
+          doc.body.style.background='#F7F3EB';
+          // make sure all svg text renders
+          doc.querySelectorAll('text').forEach(t=>{t.style.fontFamily=t.getAttribute('font-family')||'sans-serif';});
+        }
+      });
+      const img=cv.toDataURL('image/png');
+      const ratio=cv.width/cv.height;
+      let iw=pw,ih=pw/ratio;
+      if(ih>ph){ih=ph;iw=ph*ratio;}
+      pdf.addImage(img,'PNG',(pw-iw)/2,(ph-ih)/2,iw,ih);
+    }catch(e){console.error('cap failed:',e);}
+  }
+
+  // ── PAGE 1: Booklet Cover ──────────────────────────────────────
+  toast('⏳ Page 1: Cover…');
+  go('booklet');S.slide=0;updSlide();
+  await new Promise(r=>setTimeout(r,300));
+  await cap(document.getElementById('sl-0'),false);
+
+  // ── PAGES 2-4: Square split into 3 portrait sections ──────────
+  toast('⏳ Pages 2-4: Square chart…');
+  go('chart');CM.mode='square';
+  ['drill','level','split','square'].forEach(x=>{const el=document.getElementById('cm-'+x);if(el)el.classList.toggle('active',x==='square');});
+  renderChMode();
+  await new Promise(r=>setTimeout(r,600));
+
+  const sqCanvas=document.getElementById('ch-canvas');
+  const sqInner=document.getElementById('ch-inner');
+  if(sqCanvas&&sqInner){
+    // reset transform so SVG is at natural size
+    sqInner.style.transform='translate(0px,0px) scale(1)';
+    await new Promise(r=>setTimeout(r,100));
+    const sqSvg=sqInner.querySelector('svg');
+    const totalW=sqSvg?parseInt(sqSvg.getAttribute('width')||sqInner.scrollWidth):sqInner.scrollWidth;
+    const totalH=sqSvg?parseInt(sqSvg.getAttribute('height')||sqInner.scrollHeight):sqInner.scrollHeight;
+
+    // capture square in 3 vertical slices
+    for(let sec=0;sec<3;sec++){
+      toast('⏳ Square section '+(sec+1)+'/3…');
+      const sliceW=Math.ceil(totalW/3);
+      const sliceX=sec*sliceW;
+      // position inner to show this slice
+      sqInner.style.transform=`translate(-${sliceX}px,0px) scale(1)`;
+      sqCanvas.style.overflow='hidden';
+      await new Promise(r=>setTimeout(r,120));
+      addBlankPage(false);
+      const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+      try{
+        const cv=await html2canvas(sqCanvas,{
+          scale:2,useCORS:true,logging:false,allowTaint:true,
+          backgroundColor:'#F7F3EB',
+          width:sliceW,height:totalH,
+          x:0,y:0
+        });
+        const img=cv.toDataURL('image/png');
+        const ratio=cv.width/cv.height;
+        let iw=pw,ih=pw/ratio;
+        if(ih>ph){ih=ph;iw=ph*ratio;}
+        pdf.addImage(img,'PNG',(pw-iw)/2,(ph-ih)/2,iw,ih);
+      }catch(e){console.error('Square sec '+sec+' failed:',e);}
+    }
+    // restore
+    svgAutoFit('ch-canvas','ch-inner');
+  }
+
+  // ── PAGES 5+: Per branch — Split (expanded) + Booklet slide ───
+  const branches=S.data.children;
+  for(let i=0;i<branches.length;i++){
+    const br=branches[i];
+    toast('⏳ Branch '+(i+1)+'/'+branches.length+': '+br.name+'…');
+
+    // ── Split view (fully expanded) ──
+    go('chart');CM.mode='split';
+    ['drill','level','split','square'].forEach(x=>{const el=document.getElementById('cm-'+x);if(el)el.classList.toggle('active',x==='split');});
+    renderChMode();
+    await new Promise(r=>setTimeout(r,150));
+
+    // set branch first (renderSplitShell resets splitExpanded — so expand AFTER)
+    CM.splitBranch=br.id;
+    renderSplitShell();
+    await new Promise(r=>setTimeout(r,200));
+    // NOW fully expand all nodes in this branch
+    CM.splitExpanded=new Set();
+    all(br).forEach(nd=>{if(nd.children&&nd.children.length)CM.splitExpanded.add(nd.id);});
+    renderSplit(br.id);
+    await new Promise(r=>setTimeout(r,500));
+
+    const spRight=document.getElementById('sp-right');
+    await cap(spRight||document.getElementById('ch-body'),true);
+
+    // ── Booklet slide for this branch ──
+    const slideIdx=i+1; // slide 0=cover, 1+= branches
+    go('booklet');S.slide=slideIdx;updSlide();
+    await new Promise(r=>setTimeout(r,280));
+    await cap(document.getElementById('sl-'+slideIdx),false);
+  }
+
+  // restore state
+  CM.mode=prevMode;CM.splitBranch=prevBranch;
+  CM.splitExpanded=prevXp;CM.expanded=prevDrillXp;
+  S.slide=prevSlide;
+  go(prevView);
+
+  const fname='Keluarga_Hj_Abdullah_'+new Date().toISOString().split('T')[0]+'.pdf';
+  pdf.save(fname);
+  toast('✅ PDF saved! ('+pdf.getNumberOfPages()+' pages)');
+}
+async function expImg(){
+  if(typeof html2canvas==='undefined'){toast('⏳ Loading…');return}
+  toast('⏳ Capturing…');
+  try{
+    const el=document.getElementById('view-'+S.view)||document.getElementById('app-header');
+    const cv=await html2canvas(el,{scale:2,useCORS:true,logging:false});
+    const u=cv.toDataURL('image/png');const a=document.createElement('a');
+    a.href=u;a.download='family_tree.png';a.click();toast('✅ Image saved');
+  }catch(e){toast('❌ Failed')}
+}
+
+/* ═══════════════════════════════════════════
+   EXCEL EXPORT
+═══════════════════════════════════════════ */
+function expExcel(){
+  if(typeof XLSX==='undefined'){toast('❌ Excel library (xlsx_min.js) not loaded');return;}
+  toast('⏳ Generating Excel…');
+  try{
+    const wb=XLSX.utils.book_new();
+
+    /* ── Sheet 1: Semua Ahli ── */
+    const hdr=['No','Nama','Pasangan','Generasi','Cawangan','Tarikh Lahir','Tarikh Meninggal','Pekerjaan','Lokasi','Catatan'];
+    const rows=[hdr];
+    let no=1;
+    all(S.data).forEach(nd=>{
+      const bd=nd.biodata||{};
+      rows.push([no++,nd.name,nd.spouse||'',gl(nd.gen),getBranch(nd.id),
+        bd.dob||'',bd.dod||'',bd.occupation||'',bd.location||'',bd.notes||'']);
+    });
+    const ws1=XLSX.utils.aoa_to_sheet(rows);
+    ws1['!cols']=[{wch:5},{wch:32},{wch:28},{wch:16},{wch:22},{wch:16},{wch:16},{wch:24},{wch:24},{wch:30}];
+    XLSX.utils.book_append_sheet(wb,ws1,'Semua Ahli');
+
+    /* ── One sheet per branch ── */
+    S.data.children.forEach((br,i)=>{
+      const bRows=[['No','Nama','Pasangan','Generasi','Tarikh Lahir','Pekerjaan','Lokasi']];
+      let bno=1;
+      all(br).forEach(nd=>{
+        const bd=nd.biodata||{};
+        bRows.push([bno++,nd.name,nd.spouse||'',gl(nd.gen),bd.dob||'',bd.occupation||'',bd.location||'']);
+      });
+      const bws=XLSX.utils.aoa_to_sheet(bRows);
+      bws['!cols']=[{wch:5},{wch:32},{wch:28},{wch:16},{wch:16},{wch:24},{wch:24}];
+      XLSX.utils.book_append_sheet(wb,bws,(i+1)+'. '+br.name.substring(0,26));
+    });
+
+    XLSX.writeFile(wb,'Keluarga_HjAbdullah_'+new Date().toISOString().split('T')[0]+'.xlsx');
+    toast('✅ Excel saved! ('+(S.data.children.length+1)+' sheets)');
+  }catch(e){toast('❌ Excel gagal: '+e.message);console.error(e);}
+}
+
+function expFamExcel(){
+  if(typeof XLSX==='undefined'){toast('❌ Excel library not loaded');return;}
+  const b=getFamBranch();if(!b){toast('❌ Family branch not found');return;}
+  toast('⏳ Generating Excel…');
+  try{
+    const wb=XLSX.utils.book_new();
+    const rows=[['No','Nama','Pasangan','Generasi','Tarikh Lahir','Tarikh Meninggal','Pekerjaan','Lokasi','Catatan']];
+    let no=1;
+    all(b).forEach(nd=>{
+      const bd=nd.biodata||{};
+      rows.push([no++,nd.name,nd.spouse||'',gl(nd.gen),bd.dob||'',bd.dod||'',bd.occupation||'',bd.location||'',bd.notes||'']);
+    });
+    const ws=XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols']=[{wch:5},{wch:32},{wch:28},{wch:16},{wch:16},{wch:16},{wch:24},{wch:24},{wch:30}];
+    XLSX.utils.book_append_sheet(wb,ws,b.name.substring(0,28));
+    XLSX.writeFile(wb,'Keluarga_'+b.name.replace(/\s+/g,'_')+'_'+new Date().toISOString().split('T')[0]+'.xlsx');
+    toast('✅ Excel saved!');
+  }catch(e){toast('❌ Excel gagal: '+e.message);console.error(e);}
+}
+
+/* ═══════════════════════════════════════════
+   DATA PDF EXPORT (AutoTable — no screenshot)
+═══════════════════════════════════════════ */
+async function expDataPDF(){
+  if(typeof window.jspdf==='undefined'){toast('❌ jsPDF not loaded');return;}
+  const{jsPDF}=window.jspdf;
+  const pdf=new jsPDF('p','mm','a4');
+  if(typeof pdf.autoTable!=='function'){toast('❌ AutoTable plugin not loaded (jspdf_plugin_autotable_min.js)');return;}
+  toast('⏳ Generating Data PDF…');
+
+  /* ── colour helpers ── */
+  const G=[27,77,56],GMID=[42,107,79],GOLD=[200,168,75],GOLD2=[224,192,106],GPALE=[234,244,239];
+  const WHITE=[255,255,255],GREY=[150,150,150];
+
+  /* ── Page 1: Cover ── */
+  pdf.setFillColor(...G);pdf.rect(0,0,210,297,'F');
+  pdf.setDrawColor(...GOLD);pdf.setLineWidth(0.5);
+  pdf.line(30,115,180,115);pdf.line(30,155,180,155);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(28);pdf.setTextColor(...GOLD);
+  pdf.text('Keluarga',105,126,{align:'center'});
+  pdf.text('Hj Abdullah',105,142,{align:'center'});
+  pdf.setFont('helvetica','italic');pdf.setFontSize(14);pdf.setTextColor(...GOLD2);
+  pdf.text('& Hjh Che Som',105,159,{align:'center'});
+  pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.setTextColor(...WHITE);
+  pdf.text(countAll()+' Ahli Keluarga  ·  '+S.data.children.length+' Cawangan  ·  5 Generasi',105,178,{align:'center'});
+  pdf.setFontSize(8);pdf.setTextColor(...GREY);
+  pdf.text('Dijana: '+new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}),105,285,{align:'center'});
+
+  /* ── Pages 2+: Per-branch tables ── */
+  S.data.children.forEach((br,i)=>{
+    pdf.addPage();
+    const hdrClr=i%2===0?G:GMID;
+    pdf.setFillColor(...hdrClr);pdf.rect(0,0,210,28,'F');
+    pdf.setFont('helvetica','bold');pdf.setFontSize(13);pdf.setTextColor(...GOLD);
+    pdf.text((i+1)+'. '+br.name,14,13);
+    if(br.spouse){pdf.setFont('helvetica','italic');pdf.setFontSize(9);pdf.setTextColor(...GOLD2);pdf.text('& '+br.spouse,14,22);}
+    const members=all(br);
+    pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...WHITE);
+    pdf.text(members.length+' ahli  ·  '+countGen(2,br)+' cucu',196,13,{align:'right'});
+
+    pdf.autoTable({
+      startY:32,
+      head:[['#','Nama','Pasangan','Generasi','T.Lahir','Pekerjaan','Lokasi']],
+      body:members.map((nd,idx)=>{
+        const bd=nd.biodata||{};
+        return[idx+1,nd.name,nd.spouse||'—',gl(nd.gen),bd.dob||'—',bd.occupation||'—',bd.location||'—'];
+      }),
+      theme:'striped',
+      styles:{font:'helvetica',fontSize:8,cellPadding:2.2,overflow:'linebreak',lineColor:[220,220,220],lineWidth:0.1},
+      headStyles:{fillColor:hdrClr,textColor:WHITE,fontStyle:'bold',fontSize:8,cellPadding:3},
+      alternateRowStyles:{fillColor:GPALE},
+      columnStyles:{0:{cellWidth:8},1:{cellWidth:44},2:{cellWidth:34},3:{cellWidth:22},4:{cellWidth:22},5:{cellWidth:34},6:{cellWidth:34}},
+      didDrawPage:()=>{
+        pdf.setFontSize(7);pdf.setTextColor(...GREY);
+        pdf.setDrawColor(...GREY);pdf.setLineWidth(0.2);pdf.line(14,289,196,289);
+        pdf.text('Keluarga Hj Abdullah  ·  Cawangan '+(i+1)+': '+br.name+'  ·  ms. '+pdf.getNumberOfPages(),14,292);
+      }
+    });
+  });
+
+  /* ── Last page: Complete directory (all members) ── */
+  pdf.addPage();
+  pdf.setFillColor(...G);pdf.rect(0,0,210,22,'F');
+  pdf.setFont('helvetica','bold');pdf.setFontSize(12);pdf.setTextColor(...GOLD);
+  pdf.text('Senarai Lengkap Ahli Keluarga',105,14,{align:'center'});
+  pdf.autoTable({
+    startY:26,
+    head:[['#','Nama','Pasangan','Gen','Cawangan','T.Lahir','Lokasi']],
+    body:all(S.data).map((nd,idx)=>{
+      const bd=nd.biodata||{};
+      return[idx+1,nd.name,nd.spouse||'—',gl(nd.gen),getBranch(nd.id)||'—',bd.dob||'—',bd.location||'—'];
+    }),
+    theme:'striped',
+    styles:{font:'helvetica',fontSize:7,cellPadding:1.8,overflow:'linebreak',lineColor:[220,220,220],lineWidth:0.1},
+    headStyles:{fillColor:GMID,textColor:WHITE,fontStyle:'bold'},
+    alternateRowStyles:{fillColor:GPALE},
+    columnStyles:{0:{cellWidth:8},1:{cellWidth:44},2:{cellWidth:32},3:{cellWidth:18},4:{cellWidth:30},5:{cellWidth:22},6:{cellWidth:34}},
+    didDrawPage:()=>{
+      pdf.setFontSize(7);pdf.setTextColor(...GREY);
+      pdf.setDrawColor(...GREY);pdf.setLineWidth(0.2);pdf.line(14,289,196,289);
+      pdf.text('Keluarga Hj Abdullah  ·  Senarai Lengkap  ·  ms. '+pdf.getNumberOfPages(),14,292);
+    }
+  });
+
+  const fname='Keluarga_HjAbdullah_Data_'+new Date().toISOString().split('T')[0]+'.pdf';
+  pdf.save(fname);
+  toast('✅ Data PDF saved! ('+pdf.getNumberOfPages()+' pages, vector text)');
+}
+
+async function expFamDataPDF(){
+  if(typeof window.jspdf==='undefined'){toast('❌ jsPDF not loaded');return;}
+  const b=getFamBranch();if(!b){toast('❌ Family branch not found');return;}
+  const{jsPDF}=window.jspdf;
+  const pdf=new jsPDF('p','mm','a4');
+  if(typeof pdf.autoTable!=='function'){toast('❌ AutoTable plugin not loaded');return;}
+  toast('⏳ Generating Data PDF…');
+
+  const G=[27,77,56],GMID=[42,107,79],GOLD=[200,168,75],GOLD2=[224,192,106],GPALE=[234,244,239];
+  const WHITE=[255,255,255],GREY=[150,150,150];
+
+  /* Header */
+  pdf.setFillColor(...G);pdf.rect(0,0,210,28,'F');
+  pdf.setFont('helvetica','bold');pdf.setFontSize(13);pdf.setTextColor(...GOLD);
+  pdf.text('Keluarga '+b.name,14,13);
+  if(b.spouse){pdf.setFont('helvetica','italic');pdf.setFontSize(9);pdf.setTextColor(...GOLD2);pdf.text('& '+b.spouse,14,22);}
+  const members=all(b);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...WHITE);
+  pdf.text(members.length+' ahli',196,13,{align:'right'});
+
+  pdf.autoTable({
+    startY:32,
+    head:[['#','Nama','Pasangan','Generasi','T.Lahir','T.Meninggal','Pekerjaan','Lokasi']],
+    body:members.map((nd,idx)=>{
+      const bd=nd.biodata||{};
+      return[idx+1,nd.name,nd.spouse||'—',gl(nd.gen),bd.dob||'—',bd.dod||'—',bd.occupation||'—',bd.location||'—'];
+    }),
+    theme:'striped',
+    styles:{font:'helvetica',fontSize:8,cellPadding:2.2,overflow:'linebreak'},
+    headStyles:{fillColor:G,textColor:WHITE,fontStyle:'bold',fontSize:8,cellPadding:3},
+    alternateRowStyles:{fillColor:GPALE},
+    columnStyles:{0:{cellWidth:7},1:{cellWidth:38},2:{cellWidth:28},3:{cellWidth:20},4:{cellWidth:19},5:{cellWidth:19},6:{cellWidth:30},7:{cellWidth:28}},
+    didDrawPage:()=>{
+      pdf.setFontSize(7);pdf.setTextColor(...GREY);
+      pdf.setDrawColor(...GREY);pdf.setLineWidth(0.2);pdf.line(14,289,196,289);
+      pdf.text('Keluarga '+b.name+'  ·  ms. '+pdf.getNumberOfPages(),14,292);
+    }
+  });
+
+  const fname='Keluarga_'+b.name.replace(/\s+/g,'_')+'_Data_'+new Date().toISOString().split('T')[0]+'.pdf';
+  pdf.save(fname);
+  toast('✅ Data PDF saved! ('+pdf.getNumberOfPages()+' pages)');
+}
+
+/* ═══════════════════════════════════════════
+   CHART — 3 MODES
+═══════════════════════════════════════════ */
+const CM={
+  mode:'drill',     // 'drill' | 'level' | 'split' | 'square'
+  dir:'LR',         // 'LR' left→right  |  'TB' top→bottom
+  expanded:new Set([]),
+  lvlStack:[],
+  splitBranch:'c1',
+  splitExpanded:new Set(),
+  sqExpanded:new Set(),  // square mode expand state
+  scale:1,tx:0,ty:0,drag:false,lx:0,ly:0,pinch:0,svgW:0,svgH:0
+};
+
+
+/* ── render chart view shell ── */
+function rChart(){
+  const showDir=(CM.mode==='drill'||CM.mode==='split');
+  document.getElementById('view-chart').innerHTML=
+    '<div class="ch-ctrl" id="ch-ctrl">'
+      +'<div class="ch-dir-tog" style="border-color:var(--g-deep)">'
+        +'<button id="cm-drill" class="ch-dir-btn'+(CM.mode==='drill'?' active':'')+'" onclick="setChMode(\'drill\')">🔍 Drill</button>'
+        +'<button id="cm-level" class="ch-dir-btn'+(CM.mode==='level'?' active':'')+'" onclick="setChMode(\'level\')">📶 Level</button>'
+        +'<button id="cm-split" class="ch-dir-btn'+(CM.mode==='split'?' active':'')+'" onclick="setChMode(\'split\')">⊞ Split</button>'
+        +'<button id="cm-square" class="ch-dir-btn'+(CM.mode==='square'?' active':'')+'" onclick="setChMode(\'square\')">▦ Square</button>'
+      +'</div>'
+      +'<div class="ch-dir-tog" id="ch-dir-wrap" style="display:'+(showDir?'flex':'none')+'">'
+        +'<button id="ch-tb" class="ch-dir-btn'+(CM.dir==='TB'?' active':'')+'" onclick="setChDir(\'TB\')">Top</button>'
+        +'<button id="ch-lr" class="ch-dir-btn'+(CM.dir==='LR'?' active':'')+'" onclick="setChDir(\'LR\')">Left</button>'
+      +'</div>'
+      +'<button id="ch-xpall-btn" class="xpall-btn" style="display:'+(CM.mode==='drill'?'inline-flex':'none')+'" onclick="drillExpandAll()">⬡ Expand All</button>'
+      +'<button id="sp-xpall-btn" class="xpall-btn" style="display:'+(CM.mode==='split'?'inline-flex':'none')+'" onclick="splitXpAll()">⬡ Expand All</button>'
+      +'<button id="sq-xpall-btn" class="xpall-btn" style="display:'+(CM.mode==='square'?'inline-flex':'none')+'" onclick="sqExpandAll()">⬡ Expand All</button>'
+      +'<button class="ch-zoom-btn" title="Fit / Reset" onclick="chReset()" style="font-size:.8rem">⊡</button>'
+    +'</div>'
+    +'<div id="ch-body" style="height:calc(100vh - 180px);overflow:hidden;position:relative"></div>';
+  renderChMode();
+}
+
+function setChMode(m){
+  CM.mode=m;
+  ['drill','level','split','square'].forEach(x=>{const el=document.getElementById('cm-'+x);if(el)el.classList.toggle('active',x===m);});
+  const dw=document.getElementById('ch-dir-wrap');
+  if(dw)dw.style.display=(m==='drill'||m==='split')?'flex':'none';
+  const xb=document.getElementById('ch-xpall-btn');
+  if(xb)xb.style.display=(m==='drill')?'inline-flex':'none';
+  const xbs=document.getElementById('sp-xpall-btn');
+  if(xbs)xbs.style.display=(m==='split')?'inline-flex':'none';
+  const xb2=document.getElementById('sq-xpall-btn');
+  if(xb2)xb2.style.display=(m==='square')?'inline-flex':'none';
+  renderChMode();
+}
+function setChDir(d){
+  CM.dir=d;
+  const tb=document.getElementById('ch-tb'),lr=document.getElementById('ch-lr');
+  if(tb)tb.classList.toggle('active',d==='TB');
+  if(lr)lr.classList.toggle('active',d==='LR');
+  buildDrillSVG(true);
+}
+function chReset(){
+  if(CM.mode==='drill'){
+    CM.scale=1;CM.tx=0;CM.ty=0;CM.expanded.clear();
+    const btn=document.getElementById('ch-xpall-btn');
+    if(btn)btn.textContent='⬡ Expand All';
+    renderDrill(true);
+  }
+  else if(CM.mode==='level'){CM.lvlStack=[];renderLevel();}
+  else if(CM.mode==='square'){
+    CM.scale=1;CM.tx=0;CM.ty=0;CM.sqExpanded=new Set();
+    const btn=document.getElementById('sq-xpall-btn');
+    if(btn)btn.textContent='⬡ Expand All';
+    renderSquare();
+  }
+  else{CM.scale=1;CM.tx=0;CM.ty=0;renderSplit(CM.splitBranch,true);}
+}
+function renderChMode(){
+  if(CM.mode==='drill')renderDrill(true);
+  else if(CM.mode==='level'){if(!CM.lvlStack.length)CM.lvlStack=['root'];renderLevel();}
+  else if(CM.mode==='square')renderSquare();
+  else renderSplitShell();
+}
+
+/* ════════════════════════════════
+   MODE 1 — DRILL DOWN (SVG pan/zoom, tap to expand)
+════════════════════════════════ */
+function renderDrill(fit){
+  const body=document.getElementById('ch-body');
+  if(!body)return;
+  body.innerHTML='<div id="ch-canvas" class="ch-canvas" style="height:100%">'
+    +'<div id="ch-inner" style="transform-origin:0 0;position:absolute;top:0;left:0"><div id="ch-svg-wrap"></div></div>'
+    +'<div class="ch-hint">Tap ▶ expand · Tap card = detail · Scroll/pinch zoom</div>'
+    +'</div>';
+  setupSvgEvents('ch-canvas');
+  buildDrillSVG(fit);
+}
+
+/* ════ BRACKET LAYOUT ENGINE ════
+   LR = generations as columns, nodes spread vertically   (kiri→kanan)
+   TB = generations as rows,    nodes spread horizontally (atas→bawah)
+════════════════════════════════ */
+
+const BROW_GAP=6, BCOL_GAP=36;
+let _bH=70, _bW=200;
+
+const BLINE=['#C8A84B','#1A6B3A','#1A7BAA','#8B3B8B','#BA4B1B'];
+const CGA=['#C8A84B','#2A6B4F','#3D8B6A','#7BB5A0','#B0C8BF'];
+const CGT=['#FFFFFF','#FFFFFF','#1B4D38','#1B4D38','#1B4D38'];
+const CBG=['#1B4D38','#2A6B4F','#EAF4EF','#FFFFFF','#F7F3EB'];
+
+function bLeaves(nd,xs){
+  if(!xs.has(nd.id)||!nd.children||!nd.children.length)return 1;
+  return nd.children.reduce((s,k)=>s+bLeaves(k,xs),0);
+}
+function bMaxDepth(nd,xs,d){
+  d=d||0;
+  if(!xs.has(nd.id)||!nd.children||!nd.children.length)return d;
+  return Math.max(...nd.children.map(k=>bMaxDepth(k,xs,d+1)));
+}
+
+/* ── LR: assign Y (cross-axis) per leaf, X = generation col ── */
+function bAssignY(nd,xs,st){
+  const xp=xs.has(nd.id)&&nd.children&&nd.children.length;
+  if(!xp){nd._cross=st.v;st.v+=_bH+BROW_GAP;return;}
+  nd.children.forEach(k=>bAssignY(k,xs,st));
+  const f=nd.children[0]._cross+_bH/2;
+  const l=nd.children[nd.children.length-1]._cross+_bH/2;
+  nd._cross=(f+l)/2-_bH/2;
+}
+/* ── TB: assign X (cross-axis) per leaf, Y = generation row ── */
+function bAssignX(nd,xs,st){
+  const xp=xs.has(nd.id)&&nd.children&&nd.children.length;
+  if(!xp){nd._cross=st.v;st.v+=_bW+BCOL_GAP;return;}
+  nd.children.forEach(k=>bAssignX(k,xs,st));
+  const f=nd.children[0]._cross+_bW/2;
+  const l=nd.children[nd.children.length-1]._cross+_bW/2;
+  nd._cross=(f+l)/2-_bW/2;
+}
+
+function bCollect(nd,depth,xs,nodes,edges,dir){
+  const GAP_MAIN=dir==='TB'?(_bH+BCOL_GAP):(_bW+BCOL_GAP);
+  const main=depth*GAP_MAIN;
+  const cross=nd._cross;
+  const bx=dir==='TB'?cross:main;
+  const by=dir==='TB'?main:cross;
+  const xp=xs.has(nd.id)&&nd.children&&nd.children.length;
+  nodes.push({nd,bx,by,depth,expandable:!!(nd.children&&nd.children.length),expanded:!!xp});
+  if(!xp)return;
+  const lc=BLINE[Math.min(depth,BLINE.length-1)];
+  const lw=Math.max(1,3-depth*0.4);
+  if(dir==='TB'){
+    // parent bottom center → children top center
+    const px=bx+_bW/2, py=by+_bH;
+    const ky=by+_bH+BCOL_GAP;
+    const my=py+BCOL_GAP/2;
+    edges.push({t:'v',x:px,y1:py,y2:my,lc,lw});
+    const kxs=nd.children.map(k=>k._cross+_bW/2);
+    const vx1=Math.min(px,...kxs),vx2=Math.max(px,...kxs);
+    if(vx1<vx2)edges.push({t:'h',y:my,x1:vx1,x2:vx2,lc,lw});
+    nd.children.forEach((k,i)=>{
+      edges.push({t:'v',x:kxs[i],y1:my,y2:ky,lc,lw});
+      bCollect(k,depth+1,xs,nodes,edges,dir);
+    });
+  } else {
+    // parent right center → children left center
+    const px=bx+_bW, py=by+_bH/2;
+    const kx=bx+_bW+BCOL_GAP;
+    const mx=px+BCOL_GAP/2;
+    edges.push({t:'h',y:py,x1:px,x2:mx,lc,lw});
+    const kys=nd.children.map(k=>k._cross+_bH/2);
+    const vy1=Math.min(py,...kys),vy2=Math.max(py,...kys);
+    if(vy1<vy2)edges.push({t:'v',x:mx,y1:vy1,y2:vy2,lc,lw});
+    nd.children.forEach((k,i)=>{
+      edges.push({t:'h',y:kys[i],x1:mx,x2:kx,lc,lw});
+      bCollect(k,depth+1,xs,nodes,edges,dir);
+    });
+  }
+}
+
+function buildBracket(rootNd,xs,canvasId,innerId,wrapId,toggleFn){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas||!rootNd)return;
+  const dir=CM.dir||'LR';
+  const leaves=bLeaves(rootNd,xs);
+  const depth=bMaxDepth(rootNd,xs,0);
+  const numGen=depth+1;
+  const cw=Math.max(canvas.offsetWidth,canvas.clientWidth,window.innerWidth-32);
+  const ch=Math.max(canvas.offsetHeight,canvas.clientHeight,300);
+
+  if(dir==='TB'){
+    // TB: card width fills horizontal space per leaf; card height = fixed rows
+    const totalGapH=BCOL_GAP*(leaves-1);
+    _bW=Math.max(90,Math.min(240,Math.floor((cw-32-totalGapH)/leaves)));
+    const totalGapV=BCOL_GAP*(numGen-1);
+    _bH=Math.max(44,Math.min(120,Math.floor((ch-32-totalGapV)/numGen)));
+    bAssignX(rootNd,xs,{v:0});
+  } else {
+    // LR: card height fills vertical space per leaf; card width fits cols
+    const totalGapV=BROW_GAP*(leaves-1);
+    _bH=Math.max(44,Math.min(160,Math.floor((ch-32-totalGapV)/leaves)));
+    const totalGapH=BCOL_GAP*(numGen-1);
+    _bW=Math.max(120,Math.min(280,Math.floor((cw-32-totalGapH)/numGen)));
+    bAssignY(rootNd,xs,{v:0});
+  }
+
+  const nodes=[],edges=[];
+  bCollect(rootNd,0,xs,nodes,edges,dir);
+
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  nodes.forEach(n=>{minX=Math.min(minX,n.bx);maxX=Math.max(maxX,n.bx+_bW);minY=Math.min(minY,n.by);maxY=Math.max(maxY,n.by+_bH);});
+  const pad=16,ox=-minX+pad,oy=-minY+pad;
+  const svgW=maxX-minX+pad*2,svgH=maxY-minY+pad*2;
+  CM.svgW=svgW;CM.svgH=svgH;
+
+  const escB=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const trB=(s,n)=>s&&s.length>n?s.substring(0,n-1)+'…':s||'';
+
+  let eSvg='';
+  edges.forEach(e=>{
+    if(e.t==='h')eSvg+=`<line x1="${e.x1+ox}" y1="${e.y+oy}" x2="${e.x2+ox}" y2="${e.y+oy}" stroke="${e.lc}" stroke-width="${e.lw}" stroke-linecap="round"/>`;
+    else         eSvg+=`<line x1="${e.x+ox}" y1="${e.y1+oy}" x2="${e.x+ox}" y2="${e.y2+oy}" stroke="${e.lc}" stroke-width="${e.lw}" stroke-linecap="round"/>`;
+  });
+
+  let nSvg='';
+  const r=Math.min(8,_bH*0.13);
+  const fs=Math.max(7,Math.min(13,Math.min(_bH*0.2,_bW*0.07)));
+  const maxChars=Math.max(7,Math.floor(_bW/7.5));
+  nodes.forEach(n=>{
+    const bx=n.bx+ox,by=n.by+oy;
+    const gen=Math.min(n.nd.gen,4);
+    const bg=CBG[gen],tc=CGT[gen],acc=CGA[gen];
+    nSvg+=`<rect x="${bx+1}" y="${by+2}" width="${_bW}" height="${_bH}" rx="${r}" fill="rgba(0,0,0,.07)"/>`;
+    nSvg+=`<rect x="${bx}" y="${by}" width="${_bW}" height="${_bH}" rx="${r}" fill="${bg}" stroke="${acc}" stroke-width="${n.nd.gen<=1?2:1.2}"/>`;
+    nSvg+=`<rect x="${bx+_bW/2-16}" y="${by+3}" width="32" height="3" rx="1.5" fill="${acc}" opacity=".85"/>`;
+    const hasSpouse=!!n.nd.spouse;
+    const lineH=_bH*0.25;
+    const ny=hasSpouse?by+_bH/2-lineH*0.3:by+_bH/2+fs*0.4;
+    nSvg+=`<text x="${bx+_bW/2}" y="${ny}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="${fs}" font-weight="800" fill="${tc}">${escB(trB(n.nd.name,maxChars))}</text>`;
+    if(hasSpouse&&_bH>50)nSvg+=`<text x="${bx+_bW/2}" y="${ny+lineH}" text-anchor="middle" font-family="EB Garamond,serif" font-size="${Math.max(7,fs-2)}" font-style="italic" fill="${gen<=1?'rgba(255,255,255,.72)':'#888'}">${escB('& '+trB(n.nd.spouse,maxChars-2))}</text>`;
+    if(_bH>56)nSvg+=`<text x="${bx+_bW/2}" y="${by+_bH-6}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="${Math.max(6,fs-5)}" font-weight="700" fill="${gen<=1?'rgba(255,255,255,.4)':'#BBB'}">${escB(gl(n.nd.gen).toUpperCase())}</text>`;
+    if(n.expandable){
+      nSvg+=`<text x="${bx+_bW-8}" y="${by+_bH-7}" text-anchor="middle" font-size="${Math.max(8,fs)}" font-weight="900" fill="${acc}" style="pointer-events:none">${n.expanded?'▾':'▸'}</text>`;
+      nSvg+=`<rect x="${bx+_bW-15}" y="${by+2}" width="13" height="13" rx="6" fill="rgba(0,0,0,.18)" style="cursor:pointer" onclick="event.stopPropagation();detail('${n.nd.id}')"/>`;
+      nSvg+=`<text x="${bx+_bW-8.5}" y="${by+11}" text-anchor="middle" font-size="7.5" style="pointer-events:none" fill="${tc}">👁</text>`;
+      nSvg+=`<rect x="${bx}" y="${by}" width="${_bW}" height="${_bH}" rx="${r}" fill="transparent" style="cursor:pointer" onclick="${toggleFn}('${n.nd.id}')"/>`;
+    } else {
+      nSvg+=`<rect x="${bx}" y="${by}" width="${_bW}" height="${_bH}" rx="${r}" fill="transparent" style="cursor:pointer" onclick="detail('${n.nd.id}')"/>`;
+    }
+  });
+
+  const svg=`<svg width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg" style="display:block">${eSvg}${nSvg}</svg>`;
+  const wrap=document.getElementById(wrapId);
+  if(wrap)wrap.innerHTML=svg;
+  svgAutoFit(canvasId,innerId);
+}
+
+/* ── drill wrappers ── */
+function buildDrillSVG(fit){
+  const rootNd=find('root');if(!rootNd)return;
+  buildBracket(rootNd,CM.expanded,'ch-canvas','ch-inner','ch-svg-wrap','toggleDrill');
+}
+function drillExpandAll(){
+  const btn=document.getElementById('ch-xpall-btn');
+  const isExpanded=CM.expanded.size>0;
+  if(isExpanded){
+    CM.expanded.clear();
+    if(btn)btn.textContent='⬡ Expand All';
+  } else {
+    all(S.data).forEach(nd=>{if(nd.children&&nd.children.length)CM.expanded.add(nd.id);});
+    if(btn)btn.textContent='⊟ Collapse All';
+  }
+  buildDrillSVG(true);
+}
+function toggleDrill(id){
+  if(CM.expanded.has(id))CM.expanded.delete(id);else CM.expanded.add(id);
+  const btn=document.getElementById('ch-xpall-btn');
+  if(btn)btn.textContent=CM.expanded.size>0?'⊟ Collapse All':'⬡ Expand All';
+  buildDrillSVG(true);
+}
+/* ── split wrappers ── */
+function renderSplit(id,fit){
+  const rootNd=find(id);if(!rootNd)return;
+  buildBracket(rootNd,CM.splitExpanded,'sp-canvas','sp-inner','sp-svg-wrap','toggleSplit');
+}
+function toggleSplit(id){
+  if(CM.splitExpanded.has(id))CM.splitExpanded.delete(id);else CM.splitExpanded.add(id);
+  renderSplit(CM.splitBranch,true);
+}
+
+/* ════════════════════════════════
+   MODE 2 — LEVEL NAVIGATOR
+   Drill down level by level, tap child to go deeper
+════════════════════════════════ */
+function renderLevel(){
+  const body=document.getElementById('ch-body');if(!body)return;
+  body.innerHTML='<div class="lvl-wrap" id="lvl-wrap"></div>';
+  buildLevel();
+}
+function buildLevel(){
+  const wrap=document.getElementById('lvl-wrap');if(!wrap)return;
+  const curId=CM.lvlStack[CM.lvlStack.length-1]||'root';
+  const cur=find(curId);if(!cur)return;
+  const gen=Math.min(cur.gen,4);
+  const acc=CGA[gen],bg=CBG[gen],tc=CGT[gen];
+  // breadcrumb
+  const bc=CM.lvlStack.map((id,i)=>{
+    const nd=find(id);const nm=nd?esc(nd.name):'?';
+    const isCur=i===CM.lvlStack.length-1;
+    return isCur?'<span class="lvl-bc lvl-bc-cur">'+nm+'</span>'
+      :'<span class="lvl-bc" onclick="lvlGoto('+i+')">'+nm+'</span><span style="color:var(--txt-lt)"> › </span>';
+  }).join('');
+  // current card
+  const curCard='<div class="lvl-cur-card" style="background:'+bg+';border:2px solid '+acc+'" onclick="detail(\''+curId+'\')">'+
+    '<div style="font-family:Cinzel,serif;font-size:.9rem;font-weight:700;color:'+tc+'">'+esc(cur.name)+'</div>'+
+    (cur.spouse?'<div style="font-size:.8rem;font-style:italic;color:'+(gen<=1?'rgba(255,255,255,.75)':'var(--txt-mid)')+'">& '+esc(cur.spouse)+'</div>':'')+
+    '<div style="font-size:.68rem;margin-top:4px;color:'+(gen<=1?'rgba(255,255,255,.55)':'var(--txt-lt)')+'">'+esc(gl(cur.gen))+(cur.children&&cur.children.length?' · '+(cur.children.length)+' children':'')+'</div>'+
+    '</div>';
+  // children cards
+  const kids=(cur.children||[]).map(ch=>{
+    const cgen=Math.min(ch.gen,4);
+    const cacc=CGA[cgen],cbg=CBG[cgen],ctc=CGT[cgen];
+    const hasKids=ch.children&&ch.children.length;
+    return '<div class="lvl-card" style="border-color:'+cacc+';background:'+cbg+'" onclick="lvlPush(\''+ch.id+'\')">'
+      +'<div class="lvl-card-acc" style="background:'+cacc+'"></div>'
+      +'<div class="lvl-card-body">'
+        +'<div class="lvl-name" style="color:'+ctc+'">'+esc(ch.name)+'</div>'
+        +(ch.spouse?'<div class="lvl-sp" style="color:'+(cgen<=1?'rgba(255,255,255,.7)':'var(--txt-mid)')+'">& '+esc(ch.spouse)+'</div>':'')
+        +'<div class="lvl-meta" style="color:'+(cgen<=1?'rgba(255,255,255,.5)':'var(--txt-lt)')+'">'+esc(gl(ch.gen))+(hasKids?' · '+ch.children.length+' children':'')+'</div>'
+      +'</div>'
+      +(hasKids?'<div class="lvl-arrow" style="color:'+cacc+'">›</div>':'')
+      +'</div>';
+  }).join('');
+  wrap.innerHTML='<div class="lvl-topbar">'
+    +(CM.lvlStack.length>1?'<button class="ch-zoom-btn" onclick="lvlBack()" style="flex-shrink:0">‹</button>':'')
+    +'<div class="lvl-breadcrumb">'+bc+'</div></div>'
+    +curCard
+    +'<div class="lvl-cards">'+kids+'</div>';
+}
+function lvlPush(id){CM.lvlStack.push(id);buildLevel();}
+function lvlBack(){if(CM.lvlStack.length>1){CM.lvlStack.pop();buildLevel();}}
+function lvlGoto(i){CM.lvlStack=CM.lvlStack.slice(0,i+1);buildLevel();}
+
+/* ════════════════════════════════
+   MODE 3 — SPLIT VIEW
+   Left panel = branch list, right = SVG bracket
+════════════════════════════════ */
+function renderSplitShell(){
+  const body=document.getElementById('ch-body');if(!body)return;
+  const branches=S.data.children;
+  const branchList=branches.map((b,i)=>{
+    const isAct=CM.splitBranch===b.id;
+    return '<div class="sp-branch'+(isAct?' active':'')+'" onclick="setSplitBranch(\''+b.id+'\')">'+
+      '<div class="sp-bn">'+(i+1)+'</div>'+
+      '<div><div class="sp-bname">'+esc(b.name)+'</div>'+(b.spouse?'<div class="sp-bsp">& '+esc(b.spouse)+'</div>':'')+'</div>'+
+      '</div>';
+  }).join('');
+  body.innerHTML='<div class="sp-wrap">'
+    +'<div class="sp-left">'
+      +'<div class="sp-left-title">Branches</div>'
+      +branchList
+    +'</div>'
+    +'<div class="sp-right" id="sp-right">'
+      +'<div id="sp-canvas" class="ch-canvas" style="height:100%">'
+        +'<div id="sp-inner" style="transform-origin:0 0;position:absolute;top:0;left:0"><div id="sp-svg-wrap"></div></div>'
+        +'<div class="ch-hint">Tap ▶ expand · Tap card = detail</div>'
+      +'</div>'
+    +'</div></div>';
+  setupSvgEvents('sp-canvas','sp');
+  CM.splitExpanded=new Set();
+  renderSplit(CM.splitBranch);
+}
+function setSplitBranch(id){
+  CM.splitBranch=id;CM.splitExpanded=new Set();
+  renderSplitShell();
+}
+function splitXpAll(){
+  const btn=document.getElementById('sp-xpall-btn');
+  const isXp=CM.splitExpanded.size>0;
+  if(isXp){
+    CM.splitExpanded=new Set();
+    if(btn)btn.textContent='⬡ Expand All';
+  } else {
+    const rootNd=find(CM.splitBranch);
+    if(rootNd)all(rootNd).forEach(nd=>{if(nd.children&&nd.children.length)CM.splitExpanded.add(nd.id);});
+    if(btn)btn.textContent='⊟ Collapse All';
+  }
+  renderSplit(CM.splitBranch);
+}
+
+/* ════════════════════════════════
+   MODE 4 — SQUARE
+   Root tengah. Anak tersebar sekeliling
+   (atas/bawah/kiri/kanan). Cucu dan
+   cicit sambung ke luar dari situ.
+   Zero overlap — position dikira geometri.
+════════════════════════════════ */
+function renderSquare(){
+  const body=document.getElementById('ch-body');if(!body)return;
+  // Default: show all generations
+  all(S.data).forEach(nd=>{if(nd.children&&nd.children.length)CM.sqExpanded.add(nd.id);});
+  const btn=document.getElementById('sq-xpall-btn');
+  if(btn)btn.textContent='⊟ Collapse All';
+  body.innerHTML='<div id="ch-canvas" class="ch-canvas" style="height:100%">'
+    +'<div id="ch-inner" style="transform-origin:0 0;position:absolute;top:0;left:0"><div id="ch-svg-wrap"></div></div>'
+    +'<div class="ch-hint">Tap card = detail · Tap ▶ expand/collapse · Scroll/pinch zoom</div>'
+    +'</div>';
+  setupSvgEvents('ch-canvas');
+  buildSquareSVG();
+}
+function sqToggle(id){
+  if(CM.sqExpanded.has(id))CM.sqExpanded.delete(id);else CM.sqExpanded.add(id);
+  const btn=document.getElementById('sq-xpall-btn');
+  if(btn)btn.textContent=CM.sqExpanded.size>0?'⊟ Collapse All':'⬡ Expand All';
+  buildSquareSVG();
+}
+function sqExpandAll(){
+  const btn=document.getElementById('sq-xpall-btn');
+  if(CM.sqExpanded.size>0){
+    CM.sqExpanded=new Set();
+    if(btn)btn.textContent='⬡ Expand All';
+  } else {
+    all(S.data).forEach(nd=>{if(nd.children&&nd.children.length)CM.sqExpanded.add(nd.id);});
+    if(btn)btn.textContent='⊟ Collapse All';
+  }
+  buildSquareSVG();
+}
+
+function buildSquareSVG(){
+  const canvas=document.getElementById('ch-canvas');
+  if(!canvas||!S.data)return;
+
+  const escB=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const ACC=['#C8A84B','#1A6B3A','#1A7BAA','#8B3B8B','#BA4B1B'];
+  const GLBL=['Datuk & Nenek','Anak','Cucu','Cicit','Piut'];
+  const MAX_PER_COL=15;
+  const COL_GAP=12;   // gap between columns
+  const CARD_GAP=4;   // gap between cards
+  const GEN_GAP=24;   // extra gap between generations
+  const PAD=40;
+  const HEADER_H=28;
+
+  // collect all people by generation
+  const byGen=[[],[],[],[],[]];
+  function collect(nd){
+    const g=Math.min(nd.gen,4);
+    byGen[g].push(nd);
+    (nd.children||[]).forEach(collect);
+  }
+  collect(S.data);
+
+  // build column groups: split each gen into chunks of MAX_PER_COL
+  // each col: {gen, nodes[], x, w}
+  const colGroups=[];
+  byGen.forEach((nodes,gen)=>{
+    if(!nodes.length)return;
+    for(let i=0;i<nodes.length;i+=MAX_PER_COL){
+      colGroups.push({gen,nodes:nodes.slice(i,i+MAX_PER_COL)});
+    }
+  });
+
+  // canvas height available for cards
+  const ch=Math.max(canvas.offsetHeight||500,300);
+  const cardAreaH=ch-PAD*2-HEADER_H;
+
+  // card width per gen (wider for shallow gens)
+  function colW(gen){return[200,175,155,140,135][Math.min(gen,4)];}
+  // card height: fit MAX_PER_COL cards + gaps in cardAreaH
+  function cardH(){return Math.max(18,Math.floor((cardAreaH-(MAX_PER_COL-1)*CARD_GAP)/MAX_PER_COL));}
+  const CH=cardH();
+  // font size based on card height
+  const FS=Math.max(7,Math.min(13,CH*0.22));
+
+  // assign x positions to each column group
+  let cx=PAD;
+  let prevGen=-1;
+  colGroups.forEach(cg=>{
+    if(prevGen!==-1&&cg.gen!==prevGen)cx+=GEN_GAP;
+    cg.x=cx;
+    cg.w=colW(cg.gen);
+    cx+=cg.w+COL_GAP;
+    prevGen=cg.gen;
+  });
+  const svgW=cx+PAD;
+
+  // svg height = tallest column
+  const maxCards=Math.max(...colGroups.map(cg=>cg.nodes.length));
+  const svgH=PAD+HEADER_H+maxCards*(CH+CARD_GAP)+PAD;
+
+  let nSvg='';
+
+  // ── draw each column ──────────────────────────────────────────
+  let drawnGenHeader=new Set();
+  colGroups.forEach((cg,ci)=>{
+    const acc=ACC[Math.min(cg.gen,4)];
+    const w=cg.w;
+
+    // generation header (first col of this gen only)
+    if(!drawnGenHeader.has(cg.gen)){
+      drawnGenHeader.add(cg.gen);
+      // find all cols of this gen
+      const genCols=colGroups.filter(g=>g.gen===cg.gen);
+      const x1=genCols[0].x;
+      const x2=genCols[genCols.length-1].x+genCols[genCols.length-1].w;
+      nSvg+=`<rect x="${x1}" y="${PAD}" width="${x2-x1}" height="${HEADER_H-4}" rx="4" fill="${acc}" opacity=".15"/>`;
+      nSvg+=`<text x="${(x1+x2)/2}" y="${PAD+HEADER_H-10}" text-anchor="middle" font-family="Cinzel,serif" font-size="9.5" font-weight="700" fill="${acc}">${escB(GLBL[Math.min(cg.gen,4)])}</text>`;
+    }
+
+    // cards
+    let y=PAD+HEADER_H;
+    cg.nodes.forEach(nd=>{
+      const r=Math.min(5,CH*0.14);
+      const hasS=!!nd.spouse;
+
+      // white card + gen border
+      nSvg+=`<rect x="${cg.x}" y="${y}" width="${w}" height="${CH}" rx="${r}" fill="#FFFFFF" stroke="${acc}" stroke-width="${cg.gen<=1?1.8:1.2}"/>`;
+
+      // text
+      const lh=CH*0.3;
+      const ny=hasS&&CH>30?y+CH/2-lh*0.3:y+CH/2+FS*0.36;
+      nSvg+=`<text x="${cg.x+w/2}" y="${ny}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="${FS}" font-weight="800" fill="#1A1A2C" clip-path="url(#cp${ci})">${escB(nd.name)}</text>`;
+      if(hasS&&CH>30){
+        const spFs=Math.max(6,FS-1.5);
+        nSvg+=`<text x="${cg.x+w/2}" y="${ny+lh}" text-anchor="middle" font-family="EB Garamond,serif" font-size="${spFs}" font-style="italic" fill="#555">${escB('& '+nd.spouse)}</text>`;
+      }
+      // tap = detail
+      nSvg+=`<rect x="${cg.x}" y="${y}" width="${w}" height="${CH}" rx="${r}" fill="transparent" style="cursor:pointer" onclick="detail('${nd.id}')"/>`;
+      y+=CH+CARD_GAP;
+    });
+  });
+
+  CM.svgW=svgW; CM.svgH=svgH;
+  const svg=`<svg width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg" style="display:block">${nSvg}</svg>`;
+  const wrap=document.getElementById('ch-svg-wrap');
+  if(wrap)wrap.innerHTML=svg;
+  svgAutoFit('ch-canvas','ch-inner');
+}
+
+function svgAutoFit(canvasId,innerId){
+  innerId=innerId||'ch-inner';
+  const canvas=document.getElementById(canvasId);
+  if(!canvas||!CM.svgW||!CM.svgH)return;
+  const cw=canvas.offsetWidth||canvas.clientWidth||window.innerWidth;
+  const ch=canvas.offsetHeight||canvas.clientHeight||window.innerHeight;
+  const sc=Math.max(0.08,Math.min(1,(cw-32)/CM.svgW,(ch-32)/CM.svgH));
+  CM.scale=sc;
+  CM.tx=(cw-CM.svgW*sc)/2;
+  CM.ty=(ch-CM.svgH*sc)/2;
+  applyChT(innerId);
+}
+function applyChT(innerId){
+  innerId=innerId||'ch-inner';
+  const inner=document.getElementById(innerId);
+  if(inner)inner.style.transform='translate('+CM.tx+'px,'+CM.ty+'px) scale('+CM.scale+')';
+}
+function setupSvgEvents(canvasId,prefix){
+  prefix=prefix||'ch';
+  const innerId=(prefix==='sp')?'sp-inner':'ch-inner';
+  const canvas=document.getElementById(canvasId);if(!canvas)return;
+  canvas.addEventListener('mousedown',e=>{
+    if(e.target.getAttribute&&e.target.getAttribute('fill')==='transparent')return;
+    CM.drag=true;CM.lx=e.clientX;CM.ly=e.clientY;canvas.style.cursor='grabbing';
+  },{passive:true});
+  const mm=e=>{if(!CM.drag||S.view!=='chart')return;CM.tx+=e.clientX-CM.lx;CM.ty+=e.clientY-CM.ly;CM.lx=e.clientX;CM.ly=e.clientY;applyChT(innerId);};
+  const mu=()=>{CM.drag=false;const c=document.getElementById(canvasId);if(c)c.style.cursor='grab';};
+  window.addEventListener('mousemove',mm,{passive:true});
+  window.addEventListener('mouseup',mu);
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const ns=Math.max(0.08,Math.min(5,CM.scale+(e.deltaY>0?-0.08:0.08)));
+    const rect=canvas.getBoundingClientRect();
+    const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    CM.tx=mx-(mx-CM.tx)*(ns/CM.scale);CM.ty=my-(my-CM.ty)*(ns/CM.scale);
+    CM.scale=ns;applyChT(innerId);
+  },{passive:false});
+  canvas.addEventListener('touchstart',e=>{
+    if(e.touches.length===1){CM.drag=true;CM.lx=e.touches[0].clientX;CM.ly=e.touches[0].clientY;}
+    else if(e.touches.length===2){CM.drag=false;CM.pinch=Math.hypot(e.touches[1].clientX-e.touches[0].clientX,e.touches[1].clientY-e.touches[0].clientY);}
+  },{passive:true});
+  canvas.addEventListener('touchmove',e=>{
+    e.preventDefault();
+    if(e.touches.length===1&&CM.drag){CM.tx+=e.touches[0].clientX-CM.lx;CM.ty+=e.touches[0].clientY-CM.ly;CM.lx=e.touches[0].clientX;CM.ly=e.touches[0].clientY;applyChT(innerId);}
+    else if(e.touches.length===2&&CM.pinch>0){
+      const d=Math.hypot(e.touches[1].clientX-e.touches[0].clientX,e.touches[1].clientY-e.touches[0].clientY);
+      const rect=canvas.getBoundingClientRect();
+      const mcx=(e.touches[0].clientX+e.touches[1].clientX)/2-rect.left;
+      const mcy=(e.touches[0].clientY+e.touches[1].clientY)/2-rect.top;
+      const ns=Math.max(0.08,Math.min(5,CM.scale*(d/CM.pinch)));
+      CM.tx=mcx-(mcx-CM.tx)*(ns/CM.scale);CM.ty=mcy-(mcy-CM.ty)*(ns/CM.scale);
+      CM.scale=ns;CM.pinch=d;applyChT(innerId);
+    }
+  },{passive:false});
+  canvas.addEventListener('touchend',()=>{CM.drag=false;CM.pinch=0;});
+  window.addEventListener('resize',()=>{if(S.view==='chart')svgAutoFit(canvasId,innerId);});
+}
+
+/* ════════════════════════════════
+   CHART CSS (injected as style)
+════════════════════════════════ */
+(function injectChartCSS(){
+  const s=document.createElement('style');
+  s.textContent=`
+  .lvl-wrap{height:100%;overflow-y:auto;padding:10px 12px 80px}
+  .lvl-topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:sticky;top:0;background:var(--cream);padding:4px 0;z-index:5}
+  .lvl-breadcrumb{display:flex;flex-wrap:wrap;gap:2px;font-size:.72rem;color:var(--txt-lt);font-weight:700;overflow:hidden}
+  .lvl-bc{cursor:pointer;padding:2px 5px;border-radius:4px;transition:background .15s;white-space:nowrap}
+  .lvl-bc:hover{background:var(--gold-pale)}
+  .lvl-bc-cur{color:var(--g-deep);pointer-events:none}
+  .lvl-cur-card{border-radius:var(--r);padding:14px 18px;margin-bottom:12px;cursor:pointer;transition:opacity .15s}
+  .lvl-cur-card:hover{opacity:.88}
+  .lvl-cards{display:flex;flex-direction:column;gap:8px}
+  .lvl-card{display:flex;align-items:center;gap:0;border-radius:var(--rsm);border:1.5px solid;overflow:hidden;cursor:pointer;transition:all .18s;box-shadow:var(--shadow-sm)}
+  .lvl-card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .lvl-card-acc{width:5px;flex-shrink:0;align-self:stretch}
+  .lvl-card-body{flex:1;padding:10px 12px;min-width:0}
+  .lvl-name{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lvl-sp{font-size:.8rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lvl-meta{font-size:.7rem;margin-top:3px;font-weight:600}
+  .lvl-arrow{font-size:1.3rem;font-weight:700;padding:0 12px;display:flex;align-items:center;flex-shrink:0}
+  .sp-wrap{display:flex;height:100%;overflow:hidden}
+  .sp-left{width:140px;flex-shrink:0;overflow-y:auto;border-right:1px solid var(--bdr);background:var(--white);padding:8px 0}
+  .sp-left-title{font-family:'Cinzel',serif;font-size:.65rem;color:var(--g-deep);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px 8px;border-bottom:1px solid var(--bdr);margin-bottom:4px}
+  .sp-right{flex:1;overflow:hidden;position:relative}
+  .sp-branch{display:flex;align-items:center;gap:7px;padding:7px 10px;cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+  .sp-branch:hover{background:var(--g-pale)}
+  .sp-branch.active{background:var(--g-pale);border-left-color:var(--gold)}
+  .sp-bn{width:20px;height:20px;border-radius:50%;background:var(--gold-pale);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--g-deep);flex-shrink:0}
+  .sp-bname{font-size:.74rem;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-bsp{font-size:.65rem;color:var(--txt-lt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  `;
+  document.head.appendChild(s);
+})();
+
+/* ═══════════════════════════════════════════
+   PWA
+═══════════════════════════════════════════ */
+function setupPWA(){
+  if('serviceWorker'in navigator){
+    navigator.serviceWorker.register('sw.js')
+      .then(()=>console.log('SW registered'))
+      .catch(e=>console.log('SW skipped (local):',e));
+  }
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if(S.view==='booklet'){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')bNext();
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp')bPrev();
+  }
+});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('fs-on')});
+
+load();setupPWA();go('home');
+</script>
+</body>
+</html>
